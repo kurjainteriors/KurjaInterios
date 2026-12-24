@@ -1,0 +1,29 @@
+name: "The Arch House"
+type: home
+order: 11
+headline: "A grand door to come home to"
+summary: "An arched wooden door sets the tone. Inside, a gently curved living room, and a children's room with a moon above the bunk."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 3200
+  location: "Banashankari, Bengaluru"
+  kind: "Independent home"
+  year: 2024
+rooms: "Entrance, living, children's room"
+look: "Dark wood, onyx and brass"
+# The first photo is the cover.
+photos:
+  - src: ./entrance.webp
+    caption: "Entrance"
+  - src: ./childrens-room.webp
+    caption: "Children's room"
+  - src: ./living-room.webp
+    caption: "Living room"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "entrance.webp", x: 47, y: 50, width: 11.1, name: "Gold-lined door" }
+  - { photo: "living-room.webp", x: 33, y: 38, width: 8.3, name: "Onyx arch" }
+  - { photo: "childrens-room.webp", x: 90, y: 60, width: 15.7, name: "Painted hills" }
+  - { photo: "entrance.webp", x: 6, y: 35, width: 8.3, name: "Brass screen" }

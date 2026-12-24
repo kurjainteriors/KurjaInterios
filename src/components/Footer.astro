@@ -1,0 +1,70 @@
+---
+import home from '../assets/street/home.svg';
+import kitchen from '../assets/street/kitchen.svg';
+import office from '../assets/street/office.svg';
+import room from '../assets/street/room.svg';
+import Skyline from '../assets/street/skyline.svg';
+import { closings, type Closing } from '../data/content';
+import { kinds, type Kind } from '../data/enquiry';
+import { nav, pagePath, site } from '../data/site';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+interface Props { closing?: Closing | undefined }
+const { closing } = Astro.props;
+const c = closing && closings[closing];
+const path = pagePath(Astro.url);
+/** One building per answer. Its windows light up to match: the whole house, or just two rooms. */
+const art = { home, room, kitchen, office };
+const rows: Kind[][] = [['home', 'room'], ['kitchen', 'office']];
+/** Long labels break here on phones */
+const split = (label: string) => /^(.+ or) (.+)$/.exec(label.length > 16 ? label : '')?.slice(1) ?? [label];
+---
+<footer class:list={['footer', !c && 'footer-quiet']} data-footer>
+  {c && (
+    <div class="footer-top">
+      <h2 class="footer-title" data-reveal>{c.before}<em>{c.em}</em>{c.after}</h2>
+      <p class="footer-text">{c.text} Prefer to chat? <a class="ink-link is-underlined" href={site.whatsapp} target="_blank" rel="noopener noreferrer">Message us on WhatsApp</a>.</p>
+    </div>
+  )}
+  <div class="street" data-street>
+    <i class="street-sun" aria-hidden="true"></i>
+    <canvas class="street-sky" aria-hidden="true" data-street-sky></canvas>
+    {rows.map((row, i) => (
+      <div class="street-row">
+        <Skyline class="skyline" width={undefined} height={undefined} preserveAspectRatio={i ? 'xMinYMax slice' : 'xMaxYMax slice'} aria-hidden="true" />
+        <i class="street-ground"></i>
+        {row.map((kind) => {
+          const Art = art[kind];
+          const [first, second] = split(kinds[kind]);
+          return c ? (
+            <a class="building" href="/contact#booking" data-building data-book data-kind={kind} data-astro-prefetch="false"><Art class="building-art" width={undefined} height={undefined} aria-hidden="true" /><span class="building-label"><b>{first}{second && <Fragment>{' '}<br />{second}</Fragment>}</b><Icon name="right" /></span></a>
+          ) : (
+            <div class="building" aria-hidden="true" data-building><Art class="building-art" width={undefined} height={undefined} /></div>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+  <div class="footer-info">
+    <a class="footer-logo" href="/" aria-label={`${site.name}, home`}><Logo light /></a>
+    <div class="footer-social">
+      <a class="social-link" href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Kurja on Instagram"><Icon name="instagram" /></a>
+      <a class="social-link" href={site.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Kurja on LinkedIn"><Icon name="linkedin" /></a>
+      <a class="social-link" href={site.youtube} target="_blank" rel="noopener noreferrer" aria-label="Kurja on YouTube"><Icon name="youtube" /></a>
+    </div>
+    <div class="footer-contact">
+      <a class="footer-link is-phone" href={`tel:${site.phone}`}><Icon name="phone" /><span class="ink-link">{site.phoneDisplay}</span></a>
+      <a class="footer-link is-whatsapp" href={site.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /><span class="ink-link">WhatsApp us</span></a>
+      <a class="footer-link is-mail" href={`mailto:${site.email}`}><Icon name="mail" /><span class="ink-link">{site.email}</span></a>
+    </div>
+    <a class="footer-link is-studio" href={site.map} target="_blank" rel="noopener noreferrer"><Icon name="pin" /><span><span class="ink-link">{site.address}</span><small class="footer-reach">Projects across India</small></span></a>
+    <nav class="footer-nav" aria-label="Footer">
+      {nav.map(({ label, href }) => <a class="footer-nav-link" href={href} aria-current={path === href || path.startsWith(`${href}/`) ? 'page' : undefined}><span class="ink-link">{label}</span></a>)}
+    </nav>
+  </div>
+  <div class="footer-base">
+    <p>© {new Date().getFullYear()} {site.legalName}. All rights reserved. <a class="ink-link is-underlined" href="/privacy">Privacy</a></p>
+    <button class="to-top" type="button" data-to-top><span>Back to top</span><i><Icon name="up" /></i></button>
+  </div>
+</footer>
+<script src="../scripts/street.ts"></script>

@@ -1,0 +1,15 @@
+---
+/** The navigation icons: line drawings, each with one solid orange detail that comes alive when the icon is used. */
+interface Props { name: string; size?: number }
+const icons: Record<string, string> = {
+  Home: '<path d="M3.3 11.6 12 4l8.7 7.6"/><path d="M5.7 9.8V20h12.6V9.8"/><path d="M9.7 20v-4a2.3 2.3 0 0 1 4.6 0v4z" class="i-accent i-door"/>',
+  Portfolio: '<path d="M9.5 4H18a2.5 2.5 0 0 1 2.5 2.5V15" class="i-frame"/><path d="M3.5 20.5v-6.8a5.7 5.7 0 0 1 11.4 0v6.8z"/><circle cx="11" cy="13.4" r="1.5" class="i-accent i-sun"/><path d="M3.7 17.6l3.1-2.9 5.8 5.6"/>',
+  Services: '<path d="M10.8 8.4l2.1-2.1a1.5 1.5 0 0 1 2.1 0l2.9 2.9a1.5 1.5 0 0 1 0 2.1l-8 8" class="i-swatch-2"/><path d="M15.9 13.3h2.7a1.5 1.5 0 0 1 1.5 1.5v3.9a1.5 1.5 0 0 1-1.5 1.5H7.3" class="i-swatch-3"/><path d="M3.8 5.3a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v11.4a3.5 3.5 0 0 1-7 0z"/><circle cx="7.3" cy="16.7" r="1.5" class="i-accent"/><path d="M3.8 8h7M3.8 12h7"/>',
+  About: '<path d="M16 5.3a3 3 0 0 1 .4 5.7M17.3 14.3c2 .5 3.4 2.2 3.4 4.9" class="i-second"/><path d="M3.3 19.5c0-3.3 2.4-5.4 5.7-5.4s5.7 2.1 5.7 5.4z"/><circle cx="9" cy="8" r="3" class="i-accent i-head"/>',
+  Contact: '<path d="M5 5.5h14A1.7 1.7 0 0 1 20.7 7.2v9.6a1.7 1.7 0 0 1-1.7 1.7H5a1.7 1.7 0 0 1-1.7-1.7V7.2A1.7 1.7 0 0 1 5 5.5z"/><path d="M3.8 6.6 12 13l8.2-6.4" class="i-flap"/><circle cx="12" cy="13" r="1.9" class="i-accent i-seal"/>',
+};
+const { name, size = 24 } = Astro.props;
+const drawing = icons[name];
+if (!drawing) throw new Error(`No navigation icon for ${name}`);
+---
+<svg class="nav-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={drawing} />

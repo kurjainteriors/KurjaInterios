@@ -1,0 +1,29 @@
+name: "The Stairway House"
+type: home
+order: 8
+headline: "Pale wood, floor to ceiling"
+summary: "Tall wooden panels, soft grey sofas and a staircase that seems to float."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 3400
+  location: "HSR Layout, Bengaluru"
+  kind: "Duplex home"
+  year: 2024
+rooms: "Living, family lounge, staircase"
+look: "Pale wood, white and soft grey"
+# The first photo is the cover.
+photos:
+  - src: ./living-room.webp
+    caption: "Living room"
+  - src: ./family-lounge.webp
+    caption: "Family lounge"
+  - src: ./staircase.webp
+    caption: "Staircase"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "living-room.webp", x: 25, y: 50, width: 13.9, name: "Pale wood" }
+  - { photo: "living-room.webp", x: 63, y: 38, width: 10.2, name: "Veined marble" }
+  - { photo: "family-lounge.webp", x: 41, y: 88, width: 12.0, name: "Knitted poufs" }
+  - { photo: "living-room.webp", x: 75, y: 72, width: 7.4, name: "Navy cushions" }

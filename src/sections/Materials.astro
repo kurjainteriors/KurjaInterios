@@ -1,0 +1,23 @@
+---
+/** Choose a sample, and the view pulls back from it to show the whole room. */
+import Photo from '../components/Photo.astro';
+import type { Project } from '../data/projects';
+import { SAMPLE, getSamples } from '../data/samples';
+interface Props { project: Project }
+const { project } = Astro.props;
+const samples = await getSamples(project);
+---
+<section class="band wrap on-dark materials" data-materials>
+  <div class="materials-stage" data-materials-stage>
+    {samples.map(({ photo, name, x, y }, i) => <div class:list={['materials-photo', i === 0 && 'is-on']} aria-hidden={i === 0 ? 'false' : 'true'} data-material-photo data-x={x} data-y={y}><Photo src={photo} alt={`${name} at ${project.data.name}`} sizes="(min-width: 900px) 790px, 100vw" /></div>)}
+    <span class="materials-dot" aria-hidden="true" data-materials-dot></span>
+  </div>
+  <div class="materials-text">
+    <h2 class="display size-2" data-reveal>From the sample to the <em>room</em>.</h2>
+    <p class="text">Every room starts as a few pieces you can hold. Choose one, and see where it went.</p>
+    <div class="materials-row" role="group" aria-label="Materials in this project">
+      {samples.map(({ url, name }, i) => <button class:list={['material', i === 0 && 'is-on']} type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-material><img class="sample" src={url} alt="" width={SAMPLE.width} height={SAMPLE.height} loading="lazy" decoding="async" /><span>{name}</span></button>)}
+    </div>
+  </div>
+</section>
+<script src="../scripts/materials.ts"></script>

@@ -1,0 +1,10 @@
+---
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+import ClassicHome from '../sections/ClassicHome.astro';
+import MotionHome from '../sections/MotionHome.astro';
+const motion: boolean = (site.homepage as string) === 'motion';
+---
+<Base title="Interior Designers in Bangalore | Kurja Interior Space" description="Interior designers in Bangalore, with projects across India. Homes, offices and turnkey work. See our work and book a free first consultation with Kurja." closing="home" {...(motion && { bodyClass: 'motion-home' })}>
+  {motion ? <MotionHome /> : <ClassicHome />}
+</Base>

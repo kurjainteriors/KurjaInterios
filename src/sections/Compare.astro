@@ -1,0 +1,23 @@
+---
+import navy from '../assets/home/bedroom-navy.webp';
+import teal from '../assets/home/bedroom-teal.webp';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+const sizes = '(min-width: 900px) 800px, 100vw';
+---
+<section class="section wrap split">
+  <div class="split-text">
+    <h2 class="display size-2" data-reveal>One room, <em>two moods</em>.</h2>
+    <p class="text">The same bedroom from our Teal House project, in teal and in navy. Slide across to see how much one colour can change.</p>
+  </div>
+  <div>
+    <div class="compare" data-compare>
+      <Photo src={navy} alt="The Teal House bedroom in navy" focus="42" sizes={sizes} />
+      <div class="compare-top"><Photo src={teal} alt="The same bedroom in teal" focus="42" sizes={sizes} /></div>
+      <div class="compare-line" aria-hidden="true"><span><Icon name="slide" size={22} /></span></div>
+      <input type="range" min="4" max="96" value="50" autocomplete="off" aria-label="Compare the teal and navy bedrooms" />
+    </div>
+    <div class="compare-labels"><span>Teal</span><span>Navy</span></div>
+  </div>
+</section>
+<script src="../scripts/compare.ts"></script>

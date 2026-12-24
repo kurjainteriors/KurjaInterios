@@ -1,0 +1,122 @@
+/* Floor plan. The positions below are measured from the drawings in src/assets/services/, as % of the plan. */
+.plan {
+  position: relative;
+  background: var(--paper-3);
+}
+.plan-floor,
+.plan-walls,
+.plan-floor img,
+.plan-walls img {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.plan-floor { inset: 0; }
+.plan-floor img,
+.plan-walls img { inset: 0; width: 100%; height: 100%; }
+.plan-room {
+  position: absolute;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  cursor: pointer;
+  transition: background .25s ease;
+}
+.plan-photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  clip-path: inset(50%);
+  transition: clip-path .6s var(--ease), opacity .25s ease;
+}
+.plan-room[aria-pressed='true'] .plan-photo { opacity: 1; clip-path: inset(0); }
+.plan-name {
+  position: absolute;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--paper-3);
+  font-size: 18px;
+  line-height: 1.25;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  transition: box-shadow .25s ease;
+}
+.plan-room[aria-pressed='true'] .plan-name { box-shadow: 0 4px 14px -4px rgb(26 36 24 / .5); }
+.plan-tick {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--brass);
+  color: #1a2418;
+  transform: scale(0);
+  transition: transform .35s cubic-bezier(.3, 1.4, .5, 1);
+}
+.plan-room[aria-pressed='true'] .plan-tick { transform: scale(1); }
+.plan-room:focus-visible { z-index: 2; outline-offset: -6px; }
+@media (hover: hover) {
+  .plan-room:hover { background: color-mix(in srgb, var(--primary) 9%, transparent); }
+}
+@media (min-width: 900px) {
+  .plan-name { padding: 2px 14px; font-size: 23px; }
+  .plan-tick { top: 10px; right: 10px; width: 26px; height: 26px; }
+}
+@media (min-width: 900px) and (max-width: 1099.98px) {
+  .plan-name { padding: 1px 10px; font-size: 19px; }
+}
+@media (max-width: 349.98px) {
+  .plan-name { padding: 1px 5px; font-size: 16px; }
+}
+
+@media (min-width: 900px) {
+  .plan { aspect-ratio: 1200 / 520; }
+  .plan-walls { top: -1.538%; left: -0.667%; width: 101.333%; height: 103.077%; }
+  .plan-bed { top: 0%; left: 0%; width: 22.5%; height: 51.923%; }
+  .plan-bed .plan-name { top: 82%; left: 50%; }
+  .plan-bath { top: 0%; left: 22.5%; width: 10%; height: 51.923%; }
+  .plan-bath .plan-name { top: 54%; left: 50%; }
+  .plan-kids { top: 0%; left: 32.5%; width: 19.167%; height: 51.923%; }
+  .plan-kids .plan-name { top: 56%; left: 58%; }
+  .plan-dining { top: 0%; left: 51.667%; width: 17.5%; height: 51.923%; }
+  .plan-dining .plan-name { top: 17%; left: 50%; }
+  .plan-kitchen { top: 0%; left: 69.167%; width: 16.667%; height: 51.923%; }
+  .plan-kitchen .plan-name { top: 58%; left: 46%; }
+  .plan-balcony { top: 0%; left: 85.833%; width: 14.167%; height: 100%; }
+  .plan-balcony .plan-name { top: 50%; left: 50%; }
+  .plan-study { top: 51.923%; left: 0%; width: 17.5%; height: 48.077%; }
+  .plan-study .plan-name { top: 82%; left: 60%; }
+  .plan-pooja { top: 62.5%; left: 17.5%; width: 13.333%; height: 37.5%; }
+  .plan-pooja .plan-name { top: 74%; left: 50%; }
+  .plan-living { top: 51.923%; left: 46.667%; width: 39.167%; height: 48.077%; }
+  .plan-living .plan-name { top: 82%; left: 50%; }
+}
+@media (max-width: 899.98px) {
+  .plan { aspect-ratio: 350 / 470; }
+  .plan-walls { top: -1.064%; left: -1.429%; width: 102.857%; height: 102.128%; }
+  .plan-bed { top: 0%; left: 0%; width: 42.857%; height: 27.234%; }
+  .plan-bed .plan-name { top: 82%; left: 50%; }
+  .plan-bath { top: 0%; left: 42.857%; width: 18.286%; height: 27.234%; }
+  .plan-bath .plan-name { top: 50%; left: 50%; }
+  .plan-kids { top: 0%; left: 61.143%; width: 38.857%; height: 27.234%; }
+  .plan-kids .plan-name { top: 80%; left: 62%; }
+  .plan-study { top: 33.617%; left: 0%; width: 33.714%; height: 25.957%; }
+  .plan-study .plan-name { top: 78%; left: 56%; }
+  .plan-pooja { top: 33.617%; left: 33.714%; width: 21.714%; height: 25.957%; }
+  .plan-pooja .plan-name { top: 76%; left: 50%; }
+  .plan-kitchen { top: 33.617%; left: 64.571%; width: 35.429%; height: 25.957%; }
+  .plan-kitchen .plan-name { top: 60%; left: 46%; }
+  .plan-living { top: 59.574%; left: 0%; width: 61.143%; height: 28.085%; }
+  .plan-living .plan-name { top: 54%; left: 50%; }
+  .plan-dining { top: 59.574%; left: 61.143%; width: 38.857%; height: 28.085%; }
+  .plan-dining .plan-name { top: 16%; left: 50%; }
+  .plan-balcony { top: 87.66%; left: 27.429%; width: 72.571%; height: 12.34%; }
+  .plan-balcony .plan-name { top: 50%; left: 50%; }
+}

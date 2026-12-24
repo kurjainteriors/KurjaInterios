@@ -1,0 +1,16 @@
+# Where people and search tools often look first
+/sitemap.xml /sitemap-index.xml 301
+
+# Project pages on the previous site, so old links and Google results still work
+/portfolio/Shyam%20Kunj /portfolio/mint-house 301
+/portfolio/Vaisnavi%202 /portfolio/grove-house 301
+/portfolio/Abhishek /portfolio/teal-house 301
+/portfolio/Manjhunath /portfolio/timber-house 301
+/portfolio/Meera /portfolio/quiet-house 301
+/portfolio/Swetha /portfolio/sage-house 301
+/portfolio/Nagarshini /portfolio/jhoola-house 301
+/portfolio/Bspoq%20Anser /portfolio/piano-house 301
+/portfolio/Mushraf /portfolio/stairway-house 301
+/portfolio/Praveen /portfolio/mocha-house 301
+/portfolio/Vaisnavi /portfolio/lofty-house 301
+/portfolio/Bimalji /portfolio/arch-house 301

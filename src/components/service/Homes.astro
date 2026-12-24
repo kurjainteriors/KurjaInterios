@@ -1,0 +1,20 @@
+---
+/** Homes: the same care, three different starting points. */
+import { photo } from '../../data/projects';
+import Photo from '../Photo.astro';
+const kinds = [
+  { id: 'new', name: 'A new apartment', photo: 'teal-house/living-and-dining-room', alt: 'Living and dining room at The Teal House', text: 'You have the keys, or will soon. This is the best time to begin, because wiring and plumbing can still move.', points: ['Measured before handover, if the builder allows', 'Electrical points placed for your furniture', 'Ready before the housewarming date you choose'] },
+  { id: 'villa', name: 'A villa or house', photo: 'lofty-house/double-height-living-room', alt: 'Double-height living room at The Lofty House', text: 'More floors, more light and more decisions. We plan the house as one, so each room belongs with the next.', points: ['Staircases and double-height walls', 'Pooja room, bar and terrace', 'One set of materials, used well'] },
+  { id: 'lived', name: 'A home we live in', photo: 'sage-house/living-room', alt: 'Living room at The Sage House', text: 'You already know what does not work. We fix that first, and keep what you love.', points: ['Room by room, so you need not move out', 'Old furniture polished and reused', 'Dust and noise kept to agreed hours'] },
+];
+---
+<section class="wrap starts" data-starts>
+  <h2 class="display size-2" data-reveal>Where are you <em>starting</em> from?</h2>
+  <div class="starts-tabs" role="tablist" aria-label="Kind of home">{kinds.map(({ id, name }, i) => <button type="button" role="tab" id={`start-${id}`} aria-controls={`start-panel-${id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? '0' : '-1'}>{name}</button>)}</div>
+  <div class="starts-panels">{kinds.map(({ id, photo: file, alt, text, points }, i) => (
+    <div class:list={['starts-panel', i === 0 && 'is-on']} role="tabpanel" id={`start-panel-${id}`} aria-labelledby={`start-${id}`}>
+      <div class="starts-photo"><Photo src={photo(file)} alt={alt} sizes="(min-width: 900px) 760px, 100vw" /></div>
+      <div class="starts-words"><p class="starts-lead">{text}</p><ul>{points.map((p) => <li>{p}</li>)}</ul></div>
+    </div>
+  ))}</div>
+</section>

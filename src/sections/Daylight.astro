@@ -1,0 +1,25 @@
+---
+import Photo from '../components/Photo.astro';
+import { photo } from '../data/projects';
+---
+<section class="band wrap split on-dark">
+  <div class="split-text">
+    <h2 class="display size-2" data-reveal>From filter coffee to <em>candlelight</em>.</h2>
+    <p class="text">Light changes a room all day long. Move the sun, and watch the Grove House balcony go from morning to night.</p>
+  </div>
+  <div class="daylight" data-daylight>
+    <div class="daylight-stage"><div class="daylight-scene">
+      <Photo src={photo('grove-house/balcony-lounge')} alt="Balcony lounge at The Grove House, with blue armchairs and a swing seat" sizes="(min-width: 900px) 760px, 130vw" />
+      {['day', 'dusk', 'night', 'window', 'glow'].map((layer) => <div class={`daylight-layer daylight-${layer}`}></div>)}
+    </div></div>
+    <div class="daylight-sky">
+      <svg width="100%" height="100%" viewBox="0 0 1000 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 100Q500 -100 1000 100" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="3 7" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg>
+      <div class="daylight-sun" aria-hidden="true"></div>
+      <input type="range" min="0" max="100" value="30" autocomplete="off" aria-label="Time of day" aria-valuetext="Midday" />
+    </div>
+    <p class="daylight-time" data-daylight-time>Midday</p>
+    <p class="line daylight-line" data-daylight-line>Bright and airy, with the city going about its day.</p>
+    <p class="daylight-note">The light is illustrated on a photo of the balcony.</p>
+  </div>
+</section>
+<script src="../scripts/daylight.ts"></script>

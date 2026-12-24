@@ -1,0 +1,21 @@
+---
+/** The homepage's way into the cost estimator. The size chosen here is already chosen there. */
+// Loads with this section, further down the page, so the first screen need not wait for it
+import styles from '../styles/estimate.css?url';
+import House from '../components/House.astro';
+import { homes } from '../data/estimate';
+const sizes = Object.entries(homes);
+---
+<link rel="stylesheet" href={styles} />
+<section class="section wrap budget" data-budget>
+  <div class="budget-panel">
+    <div class="budget-text">
+      <h2 class="display size-2" data-reveal>Wondering about the <em>budget</em>?</h2>
+      <p class="text">Start with the size of your home. A rough figure takes about thirty seconds.</p>
+      <fieldset><legend class="est-said">The size of your home</legend><div class="est-picks is-sizes">{sizes.map(([id, name]) => <label class="est-pick"><input type="radio" name="budget-home" value={id} checked={id === 'two'} /><span>{name}</span></label>)}</div></fieldset>
+      <a class="btn btn-primary" href="/contact?home=two#estimate" data-astro-prefetch="false" data-budget-go><span>Estimate my <span data-budget-size>2 BHK</span></span> <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="budget-stage"><House finish="premium" /></div>
+  </div>
+</section>
+<script src="../scripts/budget.ts"></script>

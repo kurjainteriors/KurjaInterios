@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BookButton from '../../components/BookButton.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import { type Place, placePhotos } from '../../data/layout';
+import { getCover, getFacts, getProjects, typeLabel } from '../../data/projects';
+import { projectNode } from '../../data/schema';
+import Base from '../../layouts/Base.astro';
+import Materials from '../../sections/Materials.astro';
+import '../../styles/portfolio.css';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({ params: { slug: project.id }, props: { project, next: projects[(i + 1) % projects.length]! } }));
+}
+interface Props { project: CollectionEntry<'projects'>; next: CollectionEntry<'projects'> }
+const { project, next } = Astro.props;
+const { name, type, headline, summary, photos } = project.data;
+const [cover, ...rest] = photos;
+if (!cover) throw new Error(`${name} has no photos`);
+const places = placePhotos(rest.map(({ src }) => src.width / src.height));
+const facts = getFacts(project);
+const details = [
+  ...(facts ? [['Area', facts.area], ['Location', facts.location], ['Type', facts.kind], ['Completed', facts.year]] : [['Type', typeLabel[type]]]),
+  ...(project.data.rooms ? [['We designed', project.data.rooms]] : []),
+  ...(project.data.look ? [['The look', project.data.look]] : []),
+];
+const nextFacts = getFacts(next);
+const nextCover = getCover(next);
+const sizes = { solo: '(min-width: 900px) 900px, 100vw', wide: '(min-width: 900px) 740px, 50vw', narrow: '(min-width: 900px) 530px, 50vw' };
+const sizeOf = (place: Place) => sizes[place.split('-')[0] as keyof typeof sizes];
+---
+<Base title={`${name} | ${type === 'home' ? 'Home' : 'Office'} Interiors by Kurja Interior Space`} description={summary} closing="project" image={`/og/${project.id}.jpg`} imageAlt={`${name}, ${cover.caption.toLowerCase()}`} page={{ crumb: name, parent: { name: 'Portfolio', path: '/portfolio' } }} schema={[projectNode(`/portfolio/${project.id}`, name, headline, summary)]}>
+  <section class="project-top">
+    <div class="project-cover" data-enter><Photo src={cover.src} alt={`${name}, ${cover.caption.toLowerCase()}`} sizes="(min-width: 900px) 58vw, 100vw" focus={cover.focus === undefined ? undefined : String(cover.focus)} priority /></div>
+    <div class="project-about">
+      <a class="link back-link" href="/portfolio"><Icon name="left" />All projects</a>
+      <p class="credit">{name}</p>
+      <h1 class="display size-1">{headline}</h1>
+      <p class="text">{summary}</p>
+      <dl class="facts">{details.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+      <BookButton kind={type === 'home' ? 'home' : 'office'} about={`Something like ${name}`}>Plan something like this</BookButton>
+    </div>
+  </section>
+  {rest.length > 0 && <section class="wrap" aria-label="Photos"><div class="gallery">
+    {rest.map(({ src, caption }, i) => <button class:list={['gallery-item', `gallery-${places[i]}`]} type="button" aria-label={`Open photo: ${caption}`} data-open-photo={i + 1}><span class="gallery-photo"><Photo src={src} alt={`${caption} at ${name}`} sizes={sizeOf(places[i]!)} /></span><span class="gallery-caption">{caption}</span></button>)}
+  </div></section>}
+  {project.data.samples && <Materials project={project} />}
+  <section class="next-project wrap">
+    <div class="next-text"><p class="credit">Next project</p><p class="display size-2">{next.data.headline}</p><p class="card-meta">{[next.data.name, nextFacts?.location].filter(Boolean).join(' · ')}</p><a class="btn btn-outline" href={`/portfolio/${next.id}`} aria-label={`Step inside the next project, ${next.data.name}`}>Step inside <span class="arrow" aria-hidden="true">→</span></a></div>
+    <div class="arch-frame next-arch"><a class="arch" href={`/portfolio/${next.id}`} tabindex="-1" aria-hidden="true"><Photo src={nextCover.src} alt="" sizes="(min-width: 900px) 440px, 88vw" focus={nextCover.focus} /></a></div>
+  </section>
+
+  <dialog class="lightbox" aria-label={`${name} photos`} data-lightbox>
+    <div class="lightbox-head"><span aria-live="polite" data-photo-caption></span><button class="icon-btn" type="button" aria-label="Close photos" data-close><Icon name="close" /></button></div>
+    <div class="lightbox-track" data-photo-track>{photos.map(({ src, caption }) => <div class="lightbox-slide" data-caption={caption}><Photo class="" src={src} alt={caption} sizes="100vw" /></div>)}</div>
+    <div class="lightbox-foot"><button class="icon-btn" type="button" aria-label="Previous photo" data-photo-prev><Icon name="left" /></button><span><span data-photo-number>1</span> / {photos.length}</span><button class="icon-btn" type="button" aria-label="Next photo" data-photo-next><Icon name="right" /></button></div>
+  </dialog>
+</Base>
+<script src="../../scripts/lightbox.ts"></script>

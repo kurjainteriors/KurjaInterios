@@ -1,0 +1,653 @@
+/* Contact page: a note that writes itself, and a visiting card to keep. */
+.note-panel {
+  position: relative;
+  color: var(--cream);
+  background: var(--primary-deep);
+}
+.note-sun {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 36%, #f3a14c, var(--brass) 64%);
+  transition:
+    transform 1.4s cubic-bezier(0.3, 0.7, 0.1, 1),
+    opacity 1s ease;
+}
+.note-canvas {
+  position: absolute;
+  left: calc(50% - 50vw);
+  top: -300px;
+  width: 100vw;
+  height: calc(100% + 300px);
+  pointer-events: none;
+  z-index: 6;
+}
+.note-grid {
+  position: relative;
+  z-index: 2;
+}
+.note-stage {
+  position: relative;
+  perspective: 1200px;
+}
+.note {
+  --ink: #1a2418;
+  position: relative;
+  z-index: 2;
+  background: #fffdf4;
+  color: #1a2418;
+  border-radius: 6px;
+  transform: rotate(-1.6deg);
+  transform-origin: 50% 50%;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 26px 44px -22px rgba(10, 20, 8, 0.75);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.55;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.note p {
+  margin: 0;
+}
+.note .note-line {
+  margin-top: 6px;
+}
+.note .note-sign {
+  margin-top: 16px;
+}
+.note-dot {
+  margin-left: 1px;
+}
+.note-stamp {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: var(--brass);
+  box-shadow:
+    0 0 0 4px #fffdf4,
+    0 0 0 5px #d9d3b6;
+  border-radius: 999px 999px 2px 2px;
+  transform: rotate(3deg);
+}
+.note-stamp img {
+  width: 78%;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+.note-blank {
+  display: inline;
+  border: 0;
+  background: transparent;
+  padding: 2px 4px;
+  margin: 0 -2px;
+  font: inherit;
+  font-style: italic;
+  color: #6d6a55;
+  cursor: pointer;
+  text-align: left;
+  border-bottom: 2px dashed #cfc8a8;
+  border-radius: 4px 4px 0 0;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.note-blank span {
+  display: inline-block;
+}
+.note-blank.is-in {
+  color: #25542a;
+  border-bottom: 2px solid #9db18c;
+}
+.note-blank.is-now {
+  border-bottom-color: var(--brass);
+  background: rgba(228, 122, 48, 0.13);
+}
+.note-blank.is-now:not(.is-in) {
+  animation: waiting 2.2s ease-in-out infinite;
+}
+.note-blank:hover {
+  background: rgba(228, 122, 48, 0.13);
+}
+.note-blank:focus-visible {
+  outline-color: #a8480c !important;
+}
+.note-head {
+  position: relative;
+  z-index: 3;
+}
+.envelope {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  visibility: hidden;
+  perspective: 900px;
+}
+.is-posting .envelope {
+  z-index: 3;
+  pointer-events: none;
+}
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 16px 16px rgba(10, 20, 8, 0.4));
+}
+.envelope-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 60%;
+  background: #f7f1dc;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transform: rotateX(180deg);
+}
+.envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 21%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: var(--brass);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25) inset;
+}
+.envelope-seal img {
+  width: 70%;
+  filter: brightness(0) invert(1);
+}
+.note-done {
+  position: relative;
+  z-index: 5;
+  outline: none;
+}
+.note-lore {
+  color: rgba(246, 239, 225, 0.88);
+}
+.way {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+}
+.way-link {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 76px;
+  padding: 12px 0;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.way-link small {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.way-icon {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 999px;
+  background: var(--paper-2);
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.way-link:hover .way-icon {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.is-whatsapp:hover svg {
+  animation: nudge 0.6s ease;
+}
+.is-phone:hover svg {
+  animation: ring 0.7s ease;
+}
+.is-mail:hover svg {
+  animation: hop 0.6s ease;
+}
+.is-studio:hover svg {
+  animation: hop 0.6s ease;
+}
+.copy-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.copy-btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.copy-idle {
+  display: grid;
+  transition:
+    transform 0.3s ease,
+    opacity 0.2s ease;
+}
+.copy-done {
+  position: absolute;
+  display: grid;
+  transform: scale(0) rotate(-40deg);
+  transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.copy-said {
+  position: absolute;
+  right: 52px;
+  top: 50%;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(10px, -50%);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+  pointer-events: none;
+}
+.copy-btn.is-copied {
+  background: var(--brass);
+  color: #1a2418;
+}
+.copy-btn.is-copied .copy-idle {
+  transform: scale(0);
+  opacity: 0;
+}
+.copy-btn.is-copied .copy-done {
+  transform: none;
+}
+.copy-btn.is-said .copy-said {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.visiting-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.72;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1300px;
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+.card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 0.7, 0.1, 1);
+}
+.visiting-card.is-turned .card-inner {
+  transform: rotateX(calc(var(--rx) * -1)) rotateY(calc(180deg + var(--ry)));
+}
+.card-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: #fffdf4;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 50px -30px rgba(26, 36, 24, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+.card-front img {
+  width: 52%;
+  height: auto;
+}
+.card-tag {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.card-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+  background: var(--primary-deep);
+  color: var(--cream);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  text-align: left;
+  box-shadow: 0 30px 50px -30px rgba(26, 36, 24, 0.55);
+}
+.card-sun {
+  position: absolute;
+  right: -12%;
+  top: -34%;
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 36%, #f3a14c, var(--brass) 64%);
+}
+.card-name {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+.card-line {
+  line-height: 1.5;
+  color: rgba(246, 239, 225, 0.92);
+}
+.card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 26px;
+}
+.envelope-paper {
+  fill: #fffdf4;
+}
+.envelope-fold {
+  stroke: #d9d3b6;
+  stroke-width: 1.6;
+}
+.note-stamp img,
+.envelope-seal img {
+  height: auto;
+}
+.note-panel {
+  scroll-margin-top: 96px;
+}
+.card-front .logo {
+  width: 52%;
+  height: auto;
+}
+.is-handoff .note-sun {
+  opacity: 0.96;
+}
+@keyframes waiting {
+  0%,
+  100% {
+    background: rgba(228, 122, 48, 0.1);
+  }
+  50% {
+    background: rgba(228, 122, 48, 0.26);
+  }
+}
+@media (min-width: 900px) {
+  .note-head.wrap {
+    padding-top: 112px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 64px;
+    align-items: end;
+  }
+  .note-head .display {
+    max-width: none;
+    line-height: 0.96;
+    font-size: clamp(58px, 5.8vw, 84px);
+  }
+  .note-head .text {
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+  .note-section.wrap {
+    margin-top: 56px;
+  }
+  .note-panel {
+    border-radius: 30px;
+    padding: 0 clamp(32px, 4.4vw, 64px) 0 clamp(28px, 3.9vw, 56px);
+    min-height: 560px;
+    display: grid;
+    align-items: center;
+  }
+  .note-sun {
+    width: 300px;
+    height: 300px;
+    left: -54px;
+    top: -46px;
+    opacity: 0.96;
+  }
+  .is-posting .note-sun {
+    transform: translate(40px, 40px) scale(1.1);
+  }
+  .is-sent .note-sun {
+    transform: translate(0, 0);
+    left: auto;
+    right: calc(min(300px, 23%) - 150px);
+    top: calc(50% - 150px);
+  }
+  .note-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: clamp(36px, 5.2vw, 76px);
+    align-items: center;
+  }
+  .note {
+    padding: 44px 44px 38px;
+    font-size: 27px;
+    margin-top: -28px;
+  }
+  .note-panel:not(.is-posting) .note:hover {
+    transform: rotate(-0.6deg) translateY(-3px);
+  }
+  .note-greeting {
+    font-size: 27px;
+    min-height: 56px;
+  }
+  .note-stamp {
+    right: 32px;
+    top: 26px;
+    width: 52px;
+    height: 63px;
+  }
+  .note-panel .enquiry {
+    padding: 48px 0;
+    min-height: 470px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .envelope {
+    width: 330px;
+    height: 206px;
+    margin-left: -165px;
+    top: calc(50% - 60px);
+  }
+  .note-done {
+    max-width: 560px;
+    padding: 56px 0;
+  }
+  .note-done .enquiry-question {
+    font-size: 44px;
+    margin: 0;
+    color: var(--cream);
+  }
+  .note-lore {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+  .reach.wrap {
+    padding-top: 128px;
+  }
+  .reach-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 88px;
+    align-items: center;
+    margin-top: 44px;
+  }
+  .card-back {
+    padding: 36px 38px;
+  }
+  .card-name {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+  .card-line {
+    font-size: 16px;
+  }
+  .card-side {
+    max-width: 540px;
+  }
+}
+@media (max-width: 899.98px) {
+  .note-head.wrap {
+    padding-top: 80px;
+    display: block;
+  }
+  .note-head .display {
+    line-height: 1;
+    font-size: clamp(44px, 12.6vw, 54px);
+  }
+  .note-head .text {
+    margin-top: 8px;
+    font-size: 16.5px;
+    line-height: 1.5;
+  }
+  .note-section.wrap {
+    overflow-x: clip;
+    margin-top: 36px;
+    padding: 0;
+  }
+  .note-panel {
+    padding: 0 20px 28px;
+    border-radius: 26px;
+    display: block;
+    min-height: 0;
+  }
+  .note-sun {
+    width: 104px;
+    height: 104px;
+    left: auto;
+    right: -26px;
+    top: -38px;
+  }
+  .is-posting .note-sun {
+    transform: scale(1.15);
+  }
+  .is-sent .note-sun {
+    transform: none;
+    left: auto;
+    right: calc(50% - 75px);
+    top: 36px;
+    width: 150px;
+    height: 150px;
+  }
+  .note-grid {
+    display: block;
+  }
+  .note-stage {
+    top: -24px;
+    margin-bottom: 6px;
+  }
+  .note {
+    margin-top: 0;
+    padding: 18px 20px 16px;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  .note-break {
+    display: none;
+  }
+  .note .note-line {
+    margin-top: 3px;
+  }
+  .note .note-sign {
+    margin-top: 7px;
+  }
+  .note-greeting {
+    font-size: 20px;
+    min-height: 33px;
+  }
+  .note-stamp {
+    right: 16px;
+    top: 13px;
+    width: 32px;
+    height: 38px;
+  }
+  .note-panel .enquiry {
+    padding: 0;
+    min-height: 300px;
+  }
+  .envelope {
+    width: 250px;
+    height: 156px;
+    margin-left: -125px;
+    top: calc(50% - 40px);
+  }
+  .note-done {
+    padding: 208px 0 8px;
+    max-width: none;
+  }
+  .note-done .enquiry-question {
+    font-size: 34px;
+    margin: 0;
+    color: var(--cream);
+  }
+  .note-done .btn {
+    width: 100%;
+  }
+  .note-lore {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+  .reach.wrap {
+    padding-top: 72px;
+  }
+  .reach-grid {
+    display: block;
+    margin-top: 24px;
+  }
+  .card-back {
+    padding: 22px 24px;
+  }
+  .card-name {
+    font-size: 25px;
+    margin-bottom: 4px;
+  }
+  .card-line {
+    font-size: 14.5px;
+  }
+  .ways {
+    margin-top: 34px;
+    border-bottom: 1px solid var(--line);
+  }
+}

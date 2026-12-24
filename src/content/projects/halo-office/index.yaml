@@ -1,0 +1,29 @@
+name: "The Halo Office"
+type: workplace
+order: 13
+headline: "A boardroom with a warm glow"
+summary: "Patterned walls and a ring of light above the table, with a cabin and sofas for quieter conversations."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 2400
+  location: "Peenya, Bengaluru"
+  kind: "Office"
+  year: 2023
+rooms: "Boardroom and cabin"
+look: "Grey, cream and slatted wood"
+# The first photo is the cover.
+photos:
+  - src: ./boardroom.webp
+    caption: "Boardroom"
+  - src: ./cabin-with-sofas.webp
+    caption: "Cabin with sofas"
+# Photos shown beside the cover on the portfolio page.
+highlights: ["cabin-with-sofas.webp"]
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "boardroom.webp", x: 15, y: 35, width: 7.8, name: "Patterned wall" }
+  - { photo: "cabin-with-sofas.webp", x: 50, y: 12, width: 13.0, name: "Slatted ceiling" }
+  - { photo: "cabin-with-sofas.webp", x: 60, y: 82, width: 11.1, name: "Striped carpet" }
+  - { photo: "boardroom.webp", x: 40, y: 86, width: 10.2, name: "Pale leather" }

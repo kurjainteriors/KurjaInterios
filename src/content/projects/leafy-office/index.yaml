@@ -1,0 +1,27 @@
+name: "The Leafy Office"
+type: workplace
+order: 16
+headline: "Soft sage, clean lines"
+summary: "A pale sage reception with plants and gentle light, and a meeting room built around one long table."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 2600
+  location: "Peenya, Bengaluru"
+  kind: "Office"
+  year: 2022
+rooms: "Reception and meeting room"
+look: "Sage plaster and pale grey"
+# The first photo is the cover.
+photos:
+  - src: ./reception.webp
+    caption: "Reception"
+  - src: ./meeting-room.webp
+    caption: "Meeting room"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "reception.webp", x: 68, y: 42, width: 12.0, name: "Sage plaster" }
+  - { photo: "reception.webp", x: 43, y: 68, width: 10.2, name: "Green plants" }
+  - { photo: "meeting-room.webp", x: 40, y: 70, width: 10.2, name: "Pale stools" }
+  - { photo: "meeting-room.webp", x: 81, y: 33, width: 13.0, name: "White lamps" }

@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BookButton from '../components/BookButton.astro';
+import Photo from '../components/Photo.astro';
+import { quiz } from '../data/content';
+import { photo } from '../data/projects';
+interface Props { projects: CollectionEntry<'projects'>[] }
+const { projects } = Astro.props;
+const matches = quiz.matches.map((id) => {
+  const match = projects.find((p) => p.id === id);
+  if (!match) throw new Error(`Quiz match "${id}" is not a project`);
+  return match;
+});
+---
+<section class="band wrap on-dark quiz-band" data-quiz>
+  <div class="section-head"><h2 class="display size-2" data-reveal>Which feels more like <em>you</em>?</h2><span class="quiz-count" aria-live="polite" data-quiz-count>1 of {quiz.questions.length}</span></div>
+  {quiz.questions.map(({ ask, options }, q) => (
+    <div data-quiz-question hidden={q > 0}>
+      <p class="display size-3 quiz-ask" tabindex="-1">{ask}</p>
+      <div class="quiz-grid">
+        {options.map(({ photo: id, label, taste }, i) => <Fragment>
+          {i === 1 && <span class="quiz-or" aria-hidden="true">or</span>}
+          <button class="quiz-option" type="button" data-taste={taste}><span class="quiz-photo"><Photo src={photo(id)} alt="" sizes="(min-width: 900px) 630px, 50vw" /></span><span class="card-title">{label}</span></button>
+        </Fragment>)}
+      </div>
+    </div>
+  ))}
+  {matches.map(({ id, data }) => (
+    <div class="quiz-result" data-quiz-result hidden>
+      <div class="quiz-result-photo"><Photo src={data.photos[0]!.src} alt={`${data.name}, ${data.photos[0]!.caption.toLowerCase()}`} sizes="(min-width: 900px) 700px, 100vw" /></div>
+      <div>
+        <p class="text" tabindex="-1" data-quiz-why></p>
+        <p class="display size-2 quiz-headline">{data.headline}</p>
+        <p class="card-meta">{data.name}</p>
+        <div class="quiz-actions">
+          <BookButton kind="home" about={`Something like ${data.name}`} data-quiz-book={data.name}>Plan something like this</BookButton>
+          <a class="btn btn-outline" href={`/portfolio/${id}`}>See this home</a>
+          <button class="link" type="button" data-quiz-again>Start again</button>
+        </div>
+      </div>
+    </div>
+  ))}
+</section>
+<script src="../scripts/quiz.ts"></script>

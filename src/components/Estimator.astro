@@ -1,0 +1,79 @@
+---
+/** The cost estimator on the contact page. */
+import '../styles/estimate.css';
+import { cities, covers, extras, finishes, homes } from '../data/estimate';
+import { getProjects } from '../data/projects';
+import { SAMPLE, pickSamples } from '../data/samples';
+import { site } from '../data/site';
+import House from './House.astro';
+import Icon from './Icon.astro';
+
+const projects = await getProjects();
+const samples = {
+  essential: await pickSamples(projects, [['sage-house', 'Taupe drawers'], ['jhoola-house', 'White brick tile']]),
+  premium: await pickSamples(projects, [['timber-house', 'Warm wood'], ['mint-house', 'Patterned tiles']]),
+  luxury: await pickSamples(projects, [['arch-house', 'Onyx arch'], ['teal-house', 'Black marble']]),
+};
+const entries = <T extends object>(o: T) => Object.entries(o) as [keyof T & string, T[keyof T]][];
+---
+<section class="est wrap" id="estimate" data-estimate>
+  <div class="est-head"><h2 class="display" data-reveal>What would your home <em>cost</em>?</h2><p class="text">Three quick choices, and a rough figure in about thirty seconds.</p></div>
+  <form class="est-panel" method="post" action="/api/enquiry" novalidate>
+    <div class="est-choose">
+    <div class="est-stage"><House /></div>
+    <div class="est-asks">
+      <fieldset class="est-ask" data-ask="home">
+        <legend tabindex="-1">Your home</legend>
+        <div class="est-picks is-sizes">{entries(homes).map(([id, name]) => <label class="est-pick"><input type="radio" name="home" value={id} /><span>{name}</span></label>)}</div>
+        <p class="est-missing" role="alert" hidden>Choose the size of your home.</p>
+      </fieldset>
+      <fieldset class="est-ask" data-ask="city">
+        <legend tabindex="-1">Your city</legend>
+        <div class="est-picks is-cities">{entries(cities).map(([id, { name }]) => <label class="est-pick"><input type="radio" name="city" value={id} checked={id === 'bengaluru'} /><span>{name}</span></label>)}</div>
+      </fieldset>
+      <fieldset class="est-ask" data-ask="finish">
+        <legend tabindex="-1">Your finish</legend>
+        <div class="est-finishes">{entries(finishes).map(([id, { name, line }]) => (
+          <label class="est-finish">
+            <input type="radio" name="finish" value={id} />
+            <span class="est-finish-card">
+              <span class="est-swatches" aria-hidden="true">{samples[id].map(({ url }) => <img src={url} alt="" width={SAMPLE.width} height={SAMPLE.height} decoding="async" />)}</span>
+              <span class="est-finish-text"><b>{name}</b><span>{line}</span><strong data-price={id} hidden></strong></span>
+              <i class="est-tick" aria-hidden="true"><Icon name="tick" size={16} /></i>
+            </span>
+          </label>
+        ))}</div>
+        <p class="est-missing" role="alert" hidden>Choose the finish you like.</p>
+      </fieldset>
+    </div>
+    </div>
+    <div class="est-bill" data-bill>
+      <div class="est-figure">
+        <p data-summary>Your rough estimate</p>
+        <p class="est-price" aria-hidden="true"><i>₹</i><span data-from>••</span>–<span data-to>••</span> <small>lakh</small></p>
+        <p class="est-said" aria-live="polite" data-said></p>
+      </div>
+      <div class="est-unlock" data-unlock>
+        <div class="enquiry-field">
+          <label for="estimate-phone">Your WhatsApp number</label>
+          <div class="enquiry-input"><input id="estimate-phone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="go" maxlength="20" required aria-describedby="estimate-phone-error" /><i class="input-tick" aria-hidden="true"><Icon name="tick" size={16} /></i></div>
+          <p class="enquiry-error" id="estimate-phone-error" hidden></p>
+        </div>
+        <div class="enquiry-trap" aria-hidden="true"><label for="estimate-website">Leave this empty</label><input id="estimate-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <button class="btn btn-light" type="submit" data-show>Show my estimate <span class="arrow" aria-hidden="true">→</span></button>
+        <p class="est-small">The figure appears right here. A designer may message you about it. <a href="/privacy">Privacy</a></p>
+        <noscript><p class="est-small">This needs JavaScript. Please call <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a> for an estimate.</p></noscript>
+      </div>
+      <div class="est-opened" data-opened hidden>
+        <ul>{covers.map((item) => <li><Icon name="tick" size={16} />{item}</li>)}</ul>
+        <p class="est-small">{extras} We give you an exact quote after seeing your home.</p>
+        <p class="est-small" data-unsent hidden>Your number did not reach us this time. To talk it through, send us the estimate on WhatsApp.</p>
+        <div class="est-next">
+          <a class="btn btn-light" href="#booking" data-book data-kind="home" data-astro-prefetch="false" data-talk>Talk it through, free <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="est-ask-us" href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-ask-us><Icon name="whatsapp" size={22} />Send it on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </form>
+</section>
+<script src="../scripts/estimate.ts"></script>

@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 280 248">
+  <rect x="196" y="96" width="52" height="144" class="wall-dim"/>
+  <rect x="192" y="92" width="60" height="5" class="trim"/>
+  <rect x="238" y="97" width="10" height="143" class="shade"/>
+  <rect x="208" y="110" width="28" height="13" class="glass"/>
+  <path d="M212.48 123L222 110h5.6L218.08 123z" class="shine"/>
+  <g class="light wait-16">
+  <rect x="208" y="110" width="28" height="13" class="warm"/>
+  </g>
+  <rect x="208" y="110" width="28" height="13" class="line"/>
+  <path d="M222 110V123" class="line"/>
+  <rect x="208" y="134" width="28" height="13" class="glass"/>
+  <path d="M212.48 147L222 134h5.6L218.08 147z" class="shine"/>
+  <g class="light always wait-14">
+  <rect x="208" y="134" width="28" height="13" class="warm"/>
+  </g>
+  <rect x="208" y="134" width="28" height="13" class="line"/>
+  <path d="M222 134V147" class="line"/>
+  <rect x="208" y="158" width="28" height="13" class="glass"/>
+  <path d="M212.48 171L222 158h5.6L218.08 171z" class="shine"/>
+  <g class="light wait-11">
+  <rect x="208" y="158" width="28" height="13" class="warm"/>
+  </g>
+  <rect x="208" y="158" width="28" height="13" class="line"/>
+  <path d="M222 158V171" class="line"/>
+  <rect x="208" y="182" width="28" height="13" class="glass"/>
+  <path d="M212.48 195L222 182h5.6L218.08 195z" class="shine"/>
+  <g class="light wait-9">
+  <rect x="208" y="182" width="28" height="13" class="warm"/>
+  </g>
+  <rect x="208" y="182" width="28" height="13" class="line"/>
+  <path d="M222 182V195" class="line"/>
+  <rect x="56" y="18" width="140" height="222" class="wall"/>
+  <rect x="50" y="13" width="152" height="6" class="trim"/>
+  <path d="M126 13V-4M118 3h16" class="line"/>
+  <rect x="188" y="24" width="8" height="216" class="shade"/>
+  <rect x="56" y="24" width="140" height="4" class="shade"/>
+  <rect x="64" y="30" width="27" height="18" class="glass"/>
+  <path d="M68.32 48L77.5 30h5.4L73.72 48z" class="shine"/>
+  <g class="light wait-7">
+  <rect x="64" y="30" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="64" y="30" width="27" height="18" class="line"/>
+  <rect x="95" y="30" width="27" height="18" class="glass"/>
+  <path d="M99.32 48L108.5 30h5.4L104.72 48z" class="shine"/>
+  <g class="light wait-8">
+  <rect x="95" y="30" width="27" height="18" class="warm"/>
+  <path d="M97 48v-6h9v6zM109 48v-9h6v9z" class="inside"/>
+  </g>
+  <rect x="95" y="30" width="27" height="18" class="line"/>
+  <rect x="126" y="30" width="27" height="18" class="glass"/>
+  <path d="M130.32 48L139.5 30h5.4L135.72 48z" class="shine"/>
+  <g class="light wait-8">
+  <rect x="126" y="30" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="126" y="30" width="27" height="18" class="line"/>
+  <rect x="157" y="30" width="27" height="18" class="glass"/>
+  <path d="M161.32 48L170.5 30h5.4L166.72 48z" class="shine"/>
+  <g class="light wait-8">
+  <rect x="157" y="30" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="157" y="30" width="27" height="18" class="line"/>
+  <rect x="64" y="55" width="27" height="18" class="glass"/>
+  <path d="M68.32 73L77.5 55h5.4L73.72 73z" class="shine"/>
+  <g class="light wait-6">
+  <rect x="64" y="55" width="27" height="18" class="warm"/>
+  <path d="M66 73v-6h9v6zM78 73v-9h6v9z" class="inside"/>
+  </g>
+  <rect x="64" y="55" width="27" height="18" class="line"/>
+  <rect x="95" y="55" width="27" height="18" class="glass"/>
+  <path d="M99.32 73L108.5 55h5.4L104.72 73z" class="shine"/>
+  <g class="light wait-7">
+  <rect x="95" y="55" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="95" y="55" width="27" height="18" class="line"/>
+  <rect x="126" y="55" width="27" height="18" class="glass"/>
+  <path d="M130.32 73L139.5 55h5.4L135.72 73z" class="shine"/>
+  <g class="light wait-7">
+  <rect x="126" y="55" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="126" y="55" width="27" height="18" class="line"/>
+  <rect x="157" y="55" width="27" height="18" class="glass"/>
+  <path d="M161.32 73L170.5 55h5.4L166.72 73z" class="shine"/>
+  <g class="light wait-7">
+  <rect x="157" y="55" width="27" height="18" class="warm"/>
+  <path d="M159 73v-6h9v6zM171 73v-9h6v9z" class="inside"/>
+  </g>
+  <rect x="157" y="55" width="27" height="18" class="line"/>
+  <rect x="64" y="80" width="27" height="18" class="glass"/>
+  <path d="M68.32 98L77.5 80h5.4L73.72 98z" class="shine"/>
+  <g class="light wait-5">
+  <rect x="64" y="80" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="64" y="80" width="27" height="18" class="line"/>
+  <rect x="95" y="80" width="27" height="18" class="glass"/>
+  <path d="M99.32 98L108.5 80h5.4L104.72 98z" class="shine"/>
+  <g class="light always wait-5">
+  <rect x="95" y="80" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="95" y="80" width="27" height="18" class="line"/>
+  <rect x="126" y="80" width="27" height="18" class="glass"/>
+  <path d="M130.32 98L139.5 80h5.4L135.72 98z" class="shine"/>
+  <g class="light wait-6">
+  <rect x="126" y="80" width="27" height="18" class="warm"/>
+  <path d="M128 98v-6h9v6zM140 98v-9h6v9z" class="inside"/>
+  </g>
+  <rect x="126" y="80" width="27" height="18" class="line"/>
+  <rect x="157" y="80" width="27" height="18" class="glass"/>
+  <path d="M161.32 98L170.5 80h5.4L166.72 98z" class="shine"/>
+  <g class="light wait-6">
+  <rect x="157" y="80" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="157" y="80" width="27" height="18" class="line"/>
+  <rect x="64" y="105" width="27" height="18" class="glass"/>
+  <path d="M68.32 123L77.5 105h5.4L73.72 123z" class="shine"/>
+  <g class="light wait-4">
+  <rect x="64" y="105" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="64" y="105" width="27" height="18" class="line"/>
+  <rect x="95" y="105" width="27" height="18" class="glass"/>
+  <path d="M99.32 123L108.5 105h5.4L104.72 123z" class="shine"/>
+  <g class="light wait-4">
+  <rect x="95" y="105" width="27" height="18" class="warm"/>
+  <path d="M97 123v-6h9v6zM109 123v-9h6v9z" class="inside"/>
+  </g>
+  <rect x="95" y="105" width="27" height="18" class="line"/>
+  <rect x="126" y="105" width="27" height="18" class="glass"/>
+  <path d="M130.32 123L139.5 105h5.4L135.72 123z" class="shine"/>
+  <g class="light wait-5">
+  <rect x="126" y="105" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="126" y="105" width="27" height="18" class="line"/>
+  <rect x="157" y="105" width="27" height="18" class="glass"/>
+  <path d="M161.32 123L170.5 105h5.4L166.72 123z" class="shine"/>
+  <g class="light wait-5">
+  <rect x="157" y="105" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="157" y="105" width="27" height="18" class="line"/>
+  <rect x="64" y="130" width="27" height="18" class="glass"/>
+  <path d="M68.32 148L77.5 130h5.4L73.72 148z" class="shine"/>
+  <g class="light wait-3">
+  <rect x="64" y="130" width="27" height="18" class="warm"/>
+  <path d="M66 148v-6h9v6zM78 148v-9h6v9z" class="inside"/>
+  </g>
+  <rect x="64" y="130" width="27" height="18" class="line"/>
+  <rect x="95" y="130" width="27" height="18" class="glass"/>
+  <path d="M99.32 148L108.5 130h5.4L104.72 148z" class="shine"/>
+  <g class="light wait-3">
+  <rect x="95" y="130" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="95" y="130" width="27" height="18" class="line"/>
+  <rect x="126" y="130" width="27" height="18" class="glass"/>
+  <path d="M130.32 148L139.5 130h5.4L135.72 148z" class="shine"/>
+  <g class="light wait-4">
+  <rect x="126" y="130" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="126" y="130" width="27" height="18" class="line"/>
+  <rect x="157" y="130" width="27" height="18" class="glass"/>
+  <path d="M161.32 148L170.5 130h5.4L166.72 148z" class="shine"/>
+  <g class="light always wait-4">
+  <rect x="157" y="130" width="27" height="18" class="warm"/>
+  <path d="M159 148v-6h9v6zM171 148v-9h6v9z" class="inside"/>
+  </g>
+  <rect x="157" y="130" width="27" height="18" class="line"/>
+  <rect x="64" y="155" width="27" height="18" class="glass"/>
+  <path d="M68.32 173L77.5 155h5.4L73.72 173z" class="shine"/>
+  <g class="light always wait-2">
+  <rect x="64" y="155" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="64" y="155" width="27" height="18" class="line"/>
+  <rect x="95" y="155" width="27" height="18" class="glass"/>
+  <path d="M99.32 173L108.5 155h5.4L104.72 173z" class="shine"/>
+  <g class="light wait-2">
+  <rect x="95" y="155" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="95" y="155" width="27" height="18" class="line"/>
+  <rect x="126" y="155" width="27" height="18" class="glass"/>
+  <path d="M130.32 173L139.5 155h5.4L135.72 173z" class="shine"/>
+  <g class="light wait-2">
+  <rect x="126" y="155" width="27" height="18" class="warm"/>
+  <path d="M128 173v-6h9v6zM140 173v-9h6v9z" class="inside"/>
+  </g>
+  <rect x="126" y="155" width="27" height="18" class="line"/>
+  <rect x="157" y="155" width="27" height="18" class="glass"/>
+  <path d="M161.32 173L170.5 155h5.4L166.72 173z" class="shine"/>
+  <g class="light wait-3">
+  <rect x="157" y="155" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="157" y="155" width="27" height="18" class="line"/>
+  <rect x="64" y="180" width="27" height="18" class="glass"/>
+  <path d="M68.32 198L77.5 180h5.4L73.72 198z" class="shine"/>
+  <g class="light wait-1">
+  <rect x="64" y="180" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="64" y="180" width="27" height="18" class="line"/>
+  <rect x="95" y="180" width="27" height="18" class="glass"/>
+  <path d="M99.32 198L108.5 180h5.4L104.72 198z" class="shine"/>
+  <g class="light wait-1">
+  <rect x="95" y="180" width="27" height="18" class="warm"/>
+  <path d="M97 198v-6h9v6zM109 198v-9h6v9z" class="inside"/>
+  </g>
+  <rect x="95" y="180" width="27" height="18" class="line"/>
+  <rect x="126" y="180" width="27" height="18" class="glass"/>
+  <path d="M130.32 198L139.5 180h5.4L135.72 198z" class="shine"/>
+  <g class="light wait-1">
+  <rect x="126" y="180" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="126" y="180" width="27" height="18" class="line"/>
+  <rect x="157" y="180" width="27" height="18" class="glass"/>
+  <path d="M161.32 198L170.5 180h5.4L166.72 198z" class="shine"/>
+  <g class="light wait-2">
+  <rect x="157" y="180" width="27" height="18" class="warm"/>
+  </g>
+  <rect x="157" y="180" width="27" height="18" class="line"/>
+  <path d="M92 240V212H160V240z" class="glass"/>
+  <path d="M92 240V212H160V240z" class="warm light always"/>
+  <path d="M92 240V212H160V240z" class="line"/>
+  <path d="M126 212v28M109 212v28M143 212v28" class="line"/>
+  <rect x="82" y="206" width="88" height="6" class="trim"/>
+  <path d="M28 240V181.3M28 209.76l9.2 -11.76M28 216.48l-9.2 -13.44" class="trunk"/>
+  <path d="M5 184.52c-7.36 -12.88 2.76 -21.16 10.12 -19.32c3.68 -12.88 21.16 -11.96 23 0.92c11.96 0 15.64 13.8 8.28 19.32c-4.6 6.44 -14.72 5.52 -18.4 1.84c-6.44 5.52 -19.32 5.52 -23 -2.76z" class="leaf"/>
+  <g transform="translate(78 240) scale(0.9)">
+  <path d="M-6 -11H6L4 0H-4z" class="trim"/>
+  <path d="M0 -11C-2 -20 -9 -24 -13 -25C-12 -17 -7 -12 0 -11C2 -22 0 -30 -3 -36C5 -31 6 -20 0 -11C3 -18 9 -21 14 -21C12 -14 7 -11 0 -11z" class="leaf"/>
+  </g>
+  <g transform="translate(174 240) scale(0.9)">
+  <path d="M-6 -11H6L4 0H-4z" class="trim"/>
+  <path d="M0 -11C-2 -20 -9 -24 -13 -25C-12 -17 -7 -12 0 -11C2 -22 0 -30 -3 -36C5 -31 6 -20 0 -11C3 -18 9 -21 14 -21C12 -14 7 -11 0 -11z" class="leaf"/>
+  </g>
+</svg>

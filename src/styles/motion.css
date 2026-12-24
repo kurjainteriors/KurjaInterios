@@ -1,0 +1,585 @@
+/* Scroll-led homepage. Loaded only when site.homepage is "motion". */
+.pinned {
+  position: sticky;
+  top: 0;
+  overflow: clip;
+}
+.fly {
+  background: var(--deep);
+  position: relative;
+}
+.fly-stage {
+  background: var(--deep);
+  color: var(--cream);
+}
+.fly-sun {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 38%,#f3a14c,var(--brass) 62%);
+  will-change: transform;
+}
+.fly-flock {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+.fly-portal {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  will-change: clip-path;
+}
+.fly-portal img {
+  will-change: transform;
+}
+.fly-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
+  line-height: .94;
+  color: var(--cream);
+  z-index: 4;
+}
+.fly-cta {
+  position: absolute;
+  z-index: 4;
+}
+.fly-cta p {
+  margin: 0 0 16px;
+  line-height: 1.5;
+  color: var(--cream);
+}
+.fly-inside {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  opacity: 0;
+  text-align: center;
+  background: linear-gradient(transparent,rgba(14,26,14,.78));
+}
+.fly-inside p {
+  text-wrap: balance;
+  margin: 0;
+  font-family: var(--font-display);
+  color: var(--cream);
+  line-height: 1;
+}
+.fly-hint {
+  position: absolute;
+  z-index: 4;
+  margin: 0;
+  font-size: 15px;
+  color: var(--cream);
+}
+.say-text {
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+.say-photo {
+  display: inline-block;
+  vertical-align: -.12em;
+  height: .86em;
+  width: 1.5em;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.carousel {
+  position: relative;
+}
+.carousel-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--paper);
+}
+.carousel-ring {
+  pointer-events: none;
+  position: relative;
+  width: 100%;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+.carousel-card {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--paper-2);
+  border-radius: 999px 999px 20px 20px;
+  overflow: hidden;
+  cursor: pointer;
+  will-change: transform;
+}
+.carousel-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.stack-card {
+  display: block;
+  position: sticky;
+  text-decoration: none;
+  color: #f5f1de;
+}
+.stack-photo {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  background: var(--paper-2);
+  transform-origin: 50% 0;
+  height: 100%;
+}
+.stack-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%,rgba(14,26,14,.82));
+}
+.stack-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.stack-title {
+  display: block;
+  font-family: var(--font-display);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.stack-meta {
+  display: block;
+  margin-top: 8px;
+  font-size: 16px;
+}
+.wipe {
+  position: relative;
+}
+.wipe-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--deep);
+}
+.wipe-photo {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.wipe-top {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--p,100%)) 0 0);
+}
+.wipe-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--p,100%);
+  width: 4px;
+  margin-left: -2px;
+  background: var(--brass);
+}
+.wipe-labels {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+.drift {
+  background: var(--paper-2);
+  color: #1a2418;
+  overflow: hidden;
+}
+.drift h2 {
+  color: #1a2418;
+}
+.drift-row {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.drift-card {
+  margin: 0;
+  position: relative;
+  background: var(--paper-3);
+  color: #1a2418;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+}
+.drift-card blockquote {
+  margin: 0;
+  font-family: var(--font-display);
+  line-height: 1.25;
+}
+.drift-card figcaption {
+  margin-top: auto;
+  font-size: 15.5px;
+}
+.finale {
+  background: var(--paper);
+}
+.finale .footer {
+  margin-top: 0;
+  overflow: hidden;
+}
+.fly-cta .btn-primary {
+  background: var(--cream);
+  color: #1a2418;
+}
+.drift-card::before {
+  content: '\201C';
+  font-family: var(--font-display);
+  font-size: 76px;
+  line-height: .62;
+  height: 26px;
+  color: var(--brass);
+}
+
+.word {
+  opacity: 0.2;
+}
+.carousel-stage .controls {
+  gap: 12px;
+}
+@media (scripting: none) {
+  .word {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 899.98px) {
+  .motion-home .header {
+    padding: 10px 10px 0;
+  }
+  .motion-home .header-inner {
+    background: var(--paper);
+    border-radius: 999px;
+    height: 60px;
+    padding: 0 6px 0 18px;
+  }
+  .motion-home .header.is-solid {
+    background: transparent;
+    box-shadow: none;
+  }
+  .motion-home .scroll-progress {
+    display: none;
+  }
+  .pinned {
+    height: 100svh;
+  }
+  .fly {
+    height: 260svh;
+  }
+  .fly-sun {
+    width: min(330px,60svh - 140px);
+    height: min(330px,60svh - 140px);
+    left: 50%;
+    margin-left: calc(min(330px,60svh - 140px) / -2);
+    top: calc(50svh + 26px - min(330px,60svh - 140px) / 2);
+  }
+  .fly-title {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    top: 92px;
+    font-size: clamp(48px,14.4vw,60px);
+    text-align: center;
+  }
+  .fly-title span {
+    display: block;
+  }
+  .fly-cta {
+    left: 20px;
+    right: 20px;
+    bottom: 100px;
+    text-align: center;
+  }
+  .fly-cta p {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+  .fly-cta .btn {
+    width: 100%;
+  }
+  .fly-inside {
+    padding: 140px 20px 112px;
+  }
+  .fly-inside p {
+    font-size: 44px;
+  }
+  .fly-hint {
+    display: none;
+  }
+  .say {
+    padding-top: 96px;
+    padding-bottom: 64px;
+  }
+  .say-text {
+    font-size: 42px;
+  }
+  .carousel {
+    height: 380svh;
+  }
+  .carousel-stage {
+    padding: 74px 20px 84px;
+    gap: 16px;
+  }
+  .carousel-title {
+    font-size: 36px;
+  }
+  .carousel-ring {
+    height: 44svh;
+    max-height: 400px;
+  }
+  .carousel-card {
+    width: 62%;
+  }
+  .carousel-text {
+    min-height: 92px;
+  }
+  .carousel-text .text {
+    margin-top: 4px;
+  }
+  .stack {
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
+  .stack-card {
+    height: 66svh;
+    top: 84px;
+    margin-bottom: 18px;
+  }
+  .stack-text {
+    padding: 24px 22px;
+  }
+  .stack-title {
+    font-size: 38px;
+  }
+  .wipe {
+    height: 230svh;
+    margin-top: 40px;
+  }
+  .wipe-stage {
+    padding-top: 70px;
+    padding-bottom: 80px;
+  }
+  .wipe-title {
+    margin-bottom: 22px;
+  }
+  .wipe-photo {
+    height: 52svh;
+  }
+  .drift {
+    padding: 64px 0 72px;
+  }
+  .drift-row {
+    gap: 14px;
+    padding: 0 20px;
+    margin-top: 22px;
+  }
+  .drift-row+.drift-row {
+    margin-top: 14px;
+  }
+  .drift-card {
+    width: 290px;
+    padding: 22px;
+    gap: 20px;
+    min-height: 210px;
+  }
+  .drift-card blockquote {
+    font-size: 24px;
+  }
+  .finale {
+    padding-top: 56px;
+  }
+}
+
+@media (min-width: 900px) {
+  .motion-home .header {
+    padding: 16px max(32px,calc(50vw - 656px)) 0;
+  }
+  .motion-home .header-inner {
+    background: var(--paper);
+    border-radius: 999px;
+    height: 70px;
+    padding: 0 10px 0 28px;
+  }
+  .motion-home .header.is-solid {
+    background: transparent;
+    box-shadow: none;
+  }
+  .motion-home .scroll-progress {
+    display: none;
+  }
+  .pinned {
+    height: 100vh;
+  }
+  .fly {
+    height: 300vh;
+  }
+  .fly-sun {
+    width: min(74vh,660px);
+    height: min(74vh,660px);
+    left: 50%;
+    top: 50%;
+    margin: max(-37vh,-330px) 0 0 max(-37vh,-330px);
+  }
+  .fly-title {
+    position: absolute;
+    inset: 0;
+    font-size: clamp(60px,6.1vw,96px);
+  }
+  .fly-title span {
+    position: absolute;
+    top: 36vh;
+  }
+  .fly-title span:first-child {
+    left: max(48px,calc(50vw - 800px));
+    width: 4em;
+  }
+  .fly-title span:last-child {
+    right: max(48px,calc(50vw - 800px));
+    text-align: right;
+    width: 5em;
+  }
+  .fly-cta .btn-primary:hover {
+    background: #fff;
+  }
+  .fly-cta {
+    left: max(48px,calc(50vw - 800px));
+    bottom: 52px;
+    width: 330px;
+  }
+  .fly-cta p {
+    font-size: 18px;
+  }
+  .fly-inside {
+    padding: 220px 40px 64px;
+  }
+  .fly-inside p {
+    font-size: 84px;
+  }
+  .fly-hint {
+    right: max(48px,calc(50vw - 800px));
+    bottom: 68px;
+  }
+  .say {
+    padding-top: 200px;
+    padding-bottom: 150px;
+  }
+  .say-text {
+    font-size: clamp(56px,5.6vw,84px);
+  }
+  .carousel {
+    height: 430vh;
+  }
+  .carousel-stage {
+    padding: 104px 40px 40px;
+    gap: 20px;
+  }
+  .carousel-title {
+    font-size: 52px;
+  }
+  .carousel-ring {
+    height: 46vh;
+  }
+  .carousel-card {
+    width: min(38vh,360px);
+  }
+  .carousel-text .text {
+    margin-top: 4px;
+    font-size: 19px;
+  }
+  .stack {
+    padding-top: 90px;
+    padding-bottom: 70px;
+  }
+  .stack-card {
+    height: 76vh;
+    top: 106px;
+    margin-bottom: 28px;
+  }
+  .stack-text {
+    padding: 44px 48px;
+  }
+  .stack-title {
+    font-size: 72px;
+  }
+  .wipe {
+    height: 260vh;
+    margin-top: 60px;
+  }
+  .wipe-stage {
+    padding-top: 100px;
+    padding-bottom: 36px;
+  }
+  .wipe-title {
+    margin-bottom: 26px;
+  }
+  .wipe-photo {
+    height: 62vh;
+  }
+  .drift {
+    padding: 120px 0 130px;
+  }
+  .drift-row {
+    gap: 24px;
+    padding: 0 48px;
+    margin-top: 44px;
+  }
+  .drift-row+.drift-row {
+    margin-top: 24px;
+  }
+  .drift-card {
+    width: 560px;
+    padding: 36px 38px;
+    gap: 34px;
+    min-height: 230px;
+  }
+  .drift-card blockquote {
+    font-size: 33px;
+  }
+  .finale {
+    padding-top: 110px;
+  }
+  .carousel-card:hover img {
+    transform: scale(1.04);
+  }
+  .carousel-card img {
+    transition: transform .8s ease;
+  }
+  .stack-card:hover .stack-photo>img {
+    transform: scale(1.03);
+  }
+  .stack-photo>img {
+    transition: transform 1s ease;
+  }
+}
+.motion-home .footer {
+  overflow: hidden;
+}
+@media (max-width: 899.98px) {
+  .motion-home .footer {
+    margin-top: 56px;
+  }
+}
+@media (min-width: 900px) {
+  .motion-home .footer {
+    margin-top: 110px;
+  }
+}

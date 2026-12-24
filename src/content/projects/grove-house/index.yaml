@@ -1,0 +1,41 @@
+name: "The Grove House"
+type: home
+order: 1
+headline: "Evenings by the balcony"
+summary: "Blue armchairs by the balcony, painted trees above the bed, and one room kept entirely in deep green."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 2850
+  location: "Whitefield, Bengaluru"
+  kind: "4 BHK apartment"
+  year: 2025
+rooms: "Living, dining, three bedrooms, bath"
+look: "Soft neutrals, navy and deep green"
+# The first photo is the cover.
+photos:
+  - src: ./balcony-lounge.webp
+    caption: "Balcony lounge"
+  - src: ./dining-room.webp
+    caption: "Dining room"
+  - src: ./bedroom-with-tree-mural.webp
+    caption: "Bedroom with tree mural"
+  - src: ./bathroom.webp
+    caption: "Bathroom"
+  - src: ./green-room.webp
+    caption: "Green room"
+  - src: ./master-bedroom.webp
+    caption: "Master bedroom"
+  - src: ./guest-bedroom.webp
+    caption: "Guest bedroom"
+  - src: ./living-room.webp
+    caption: "Living room"
+# Photos shown beside the cover on the portfolio page.
+highlights: ["green-room.webp"]
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "bedroom-with-tree-mural.webp", x: 52, y: 30, width: 15.7, name: "Painted trees" }
+  - { photo: "green-room.webp", x: 22, y: 40, width: 13.9, name: "Deep green panels" }
+  - { photo: "balcony-lounge.webp", x: 34, y: 66, width: 11.1, name: "Navy armchairs" }
+  - { photo: "balcony-lounge.webp", x: 66, y: 94, width: 10.2, name: "Patterned floor" }

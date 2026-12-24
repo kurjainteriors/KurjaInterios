@@ -1,0 +1,21 @@
+---
+/** The phone menu bar. Five tabs while looking around; one booking button while reading. Works as plain links without JavaScript. */
+import { nav, pagePath, site } from '../data/site';
+import Icon from './Icon.astro';
+import NavIcon from './NavIcon.astro';
+interface Props { current: (href: string) => 'page' | undefined }
+const { current } = Astro.props;
+const tabs = [{ label: 'Home', href: '/' }, ...nav];
+const path = pagePath(Astro.url);
+---
+<div class="dock" data-dock>
+  <i class="dock-pill" aria-hidden="true" data-dock-pill></i>
+  <nav class="dock-tabs" aria-label="Main">
+    {tabs.map(({ label, href }) => <a class:list={['dock-tab', current(href) && 'is-on']} href={href} aria-current={path === href ? 'page' : undefined}><span class="dock-icon"><NavIcon name={label} /></span><span class="dock-name">{label}</span></a>)}
+  </nav>
+  <div class="dock-actions">
+    <button class="dock-round dock-menu" type="button" aria-label="Show the menu" data-dock-menu><i></i><i></i></button>
+    <a class="dock-book" href="/contact#booking" data-book data-astro-prefetch="false"><span>Book a free consultation</span></a>
+    <a class="dock-round" href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Kurja"><Icon name="whatsapp" size={24} /></a>
+  </div>
+</div>

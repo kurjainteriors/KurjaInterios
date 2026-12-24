@@ -1,0 +1,29 @@
+name: "The Sage House"
+type: home
+order: 6
+headline: "Sage walls and a small mandir"
+summary: "A long living room in sage and cream, a kitchen with everything close at hand, and a small mandir set into the wall."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 1540
+  location: "Kengeri, Bengaluru"
+  kind: "3 BHK apartment"
+  year: 2024
+rooms: "Living, kitchen, pooja"
+look: "Sage, cream and oak"
+# The first photo is the cover.
+photos:
+  - src: ./living-room.webp
+    caption: "Living room"
+  - src: ./kitchen.webp
+    caption: "Kitchen"
+  - src: ./pooja-corner.webp
+    caption: "Pooja corner"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "living-room.webp", x: 12, y: 30, width: 10.2, name: "Sage wall" }
+  - { photo: "living-room.webp", x: 52, y: 78, width: 8.3, name: "Oak table" }
+  - { photo: "pooja-corner.webp", x: 10, y: 60, width: 11.1, name: "Walnut door" }
+  - { photo: "kitchen.webp", x: 50, y: 80, width: 15.8, name: "Taupe drawers" }

@@ -1,0 +1,36 @@
+name: "The Jhoola House"
+type: home
+order: 7
+headline: "A jhoola in the living room"
+summary: "The best seat in this home is the swing. Around it are soft grey sofas, a blue bedroom, and a bar for when friends drop in."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 2900
+  location: "Nagarbhavi, Bengaluru"
+  kind: "4 BHK apartment"
+  year: 2024
+rooms: "Living, bedroom, kitchen, entrance, bar"
+look: "Grey, deep blue and dark wood"
+# The first photo is the cover.
+photos:
+  - src: ./living-room-with-swing.webp
+    caption: "Living room with swing"
+  - src: ./blue-bedroom.webp
+    caption: "Blue bedroom"
+  - src: ./kitchen.webp
+    caption: "Kitchen"
+  - src: ./entrance.webp
+    caption: "Entrance"
+    focus: 20
+  - src: ./home-bar.webp
+    caption: "Home bar"
+# Photos shown beside the cover on the portfolio page.
+highlights: ["entrance.webp", "blue-bedroom.webp"]
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "living-room-with-swing.webp", x: 23, y: 70, width: 10.2, name: "Blue swing" }
+  - { photo: "entrance.webp", x: 25, y: 30, width: 15.7, name: "Sculpted wall" }
+  - { photo: "living-room-with-swing.webp", x: 52, y: 66, width: 10.2, name: "Printed cushions" }
+  - { photo: "kitchen.webp", x: 30, y: 58, width: 9.3, name: "White brick tile" }

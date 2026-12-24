@@ -1,0 +1,27 @@
+name: "The Glass Office"
+type: workplace
+order: 14
+headline: "Frosted glass and warm wood"
+summary: "A reception in white stone and wood, mustard chairs for visitors, and a private cabin with frosted glass."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 1900
+  location: "Salt Lake, Kolkata"
+  kind: "Office"
+  year: 2024
+rooms: "Reception and private cabin"
+look: "White stone, mustard and wood"
+# The first photo is the cover.
+photos:
+  - src: ./private-cabin.webp
+    caption: "Private cabin"
+  - src: ./reception.webp
+    caption: "Reception"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "private-cabin.webp", x: 85, y: 45, width: 13.0, name: "Frosted glass" }
+  - { photo: "reception.webp", x: 30, y: 73, width: 11.1, name: "White stone" }
+  - { photo: "reception.webp", x: 62, y: 72, width: 8.3, name: "Mustard chairs" }
+  - { photo: "private-cabin.webp", x: 50, y: 92, width: 8.3, name: "Herringbone floor" }

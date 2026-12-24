@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
+interface Props { project: CollectionEntry<'projects'>; sizes: string }
+const { project, sizes } = Astro.props;
+const { name, type, headline, photos } = project.data;
+const cover = photos[0]!;
+---
+<a class="project-card" href={`/portfolio/${project.id}`} data-reveal data-type={type}>
+  <div class="project-card-photo"><Photo src={cover.src} alt={`${name}, ${cover.caption.toLowerCase()}`} sizes={sizes} /></div>
+  <span class="card-title">{headline}</span>
+  <span class="card-meta">{name}</span>
+</a>

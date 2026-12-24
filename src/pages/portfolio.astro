@@ -1,0 +1,40 @@
+---
+import Feature from '../components/portfolio/Feature.astro';
+import Spread from '../components/portfolio/Spread.astro';
+import Tile from '../components/portfolio/Tile.astro';
+import { type Row, arrange } from '../data/layout';
+import { type Project, getHighlights, getProjects } from '../data/projects';
+import { listNode } from '../data/schema';
+import Base from '../layouts/Base.astro';
+import Quiz from '../sections/Quiz.astro';
+import Windows from '../sections/Windows.astro';
+import '../styles/portfolio.css';
+
+const projects = await getProjects();
+const filters = [['all', 'All'], ['home', 'Homes'], ['workplace', 'Offices']] as const;
+const canSpread = (p: Project) => getHighlights(p).length === 2;
+const rows = [
+  ...arrange(projects.filter((p) => p.data.type === 'home'), ['feature', 'pair', 'feature-flip', 'pair-flip', 'spread', 'pair', 'trio'], canSpread),
+  ...arrange(projects.filter((p) => p.data.type === 'workplace'), ['feature', 'trio', 'feature-flip', 'pair'], canSpread),
+];
+const quizAfter = Math.min(4, rows.length) - 1;
+const places = { pair: ['pair-a', 'pair-b'], 'pair-flip': ['flip-a', 'flip-b'], trio: ['trio-a', 'trio-b', 'trio-c'] } as const;
+const tiles = ({ layout, items }: Row<Project>) => (layout in places ? items.map((project, i) => ({ project, place: places[layout as keyof typeof places][i]! })) : []);
+---
+<Base page={{ type: 'CollectionPage', crumb: 'Portfolio' }} schema={[listNode(projects.map(({ id, data }) => ({ id, name: data.name })))]} image="/og-portfolio.jpg" imageAlt="Rooms with a life of their own, by Kurja Interior Space" title="Home & Office Interior Projects in Bangalore | Kurja" description="Look around homes and workplaces designed by Kurja Interior Space in Bangalore, from pooja rooms and modular kitchens to boardrooms." closing="portfolio">
+  <section class="page-head portfolio-head wrap">
+    <h1 class="display size-1" data-enter>Rooms with a life of <em>their own</em>.</h1>
+    <p class="text" data-enter>Each one began the same way: a conversation, and a few samples on a table. <a class="inline-btn" href="#quiz" data-quiz-link>Not sure of your style?</a></p>
+  </section>
+  <Windows projects={projects} />
+  <div data-portfolio>
+    <div class="filter-bar wrap"><div class="segmented" role="group" aria-label="Filter projects"><span class="segmented-thumb" aria-hidden="true"></span>{filters.map(([id, label], i) => <button class:list={[i === 0 && 'is-on']} type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={id}>{label}</button>)}</div></div>
+    <section class="wrap" aria-label="Projects"><div class="works" data-grid>
+      {rows.map((row, i) => <Fragment>
+        {row.layout === 'spread' ? <Spread project={row.items[0]!} /> : row.layout.startsWith('feature') ? <Feature project={row.items[0]!} flip={row.layout === 'feature-flip'} /> : tiles(row).map(({ project, place }) => <Tile project={project} place={place} />)}
+        {i === quizAfter && <div class="quiz-slot" id="quiz" data-type="home"><Quiz projects={projects} /></div>}
+      </Fragment>)}
+    </div></section>
+  </div>
+</Base>
+<script src="../scripts/filter.ts"></script>

@@ -1,0 +1,31 @@
+---
+/** House construction: an empty plot becomes a home, one stage at a time. */
+import House from '../House.astro';
+import Icon from '../Icon.astro';
+const stages = [
+  ['The plot', 'We visit, measure, and see where the sun and the road are.'],
+  ['Plans and approvals', 'Floor plans you can walk through on paper, then the sanction.'],
+  ['Foundation', 'The soil decides how deep. The engineer decides how strong.'],
+  ['Structure', 'Columns, beams and slabs, one floor at a time.'],
+  ['Walls and services', 'Bricks go up. Wires and pipes go in before the plaster.'],
+  ['Interiors and keys', 'Kitchen, wardrobes, lights and paint. Then you come home.'],
+];
+const bricks = [200, 296, 104].flatMap((y) => [150, 332].map((x) => ({ x, y })));
+---
+<section class="wrap build" data-build data-stage="5" aria-label="How a house is built">
+  <div class="build-stage">
+    <svg class="build-site" viewBox="0 0 640 440" aria-hidden="true">
+      <path class="b-soil" d="M0 396h640v44H0z" /><path class="b-stone" d="M40 418h16M120 428h10M210 412h12M470 424h16M560 414h12M600 430h14M330 430h10" />
+      <g data-on="0"><path class="b-peg" d="M150 392v-22M510 392v-22M270 392v-16M390 392v-16" /><path class="b-string" d="M150 374h360" /><path class="b-tree" d="M560 392v-40M560 356c-30 0-34-26-20-38-4-22 34-28 40-6 22 2 22 42-20 44z" /></g>
+      <g data-on="1" class="b-plan"><rect x="146" y="100" width="368" height="292" /><path d="M146 196h368M146 296h368M330 100v196M374 296v96M146 84h368M146 78v12M514 78v12M128 100v292M122 100h12M122 392h12" /><path d="M374 340a34 34 0 0 1-34 34M330 240a30 30 0 0 0 30 30" /></g>
+      <g data-on="2" class="b-base"><path d="M138 392h384v8H138z M146 400h20v18h-20z M136 416h40v10h-40z M320 400h20v18h-20z M310 416h40v10h-40z M494 400h20v18h-20z M484 416h40v10h-40z" /></g>
+      <g data-on="3" class="b-frame"><path d="M144 296h372v-7H144z M144 200h372v-7H144z M144 104h372v-7H144z M146 97v295h12v-295z M324 97v295h12v-295z M502 97v295h12v-295z" /><path class="b-prop" d="M200 392v-96M264 392v-96M390 392v-96M446 392v-96M200 289v-89M264 289v-89M390 289v-89M446 289v-89" /></g>
+      <g data-on="4" class="b-walls">{bricks.map(({ x, y }) => <g><rect x={x + 8} y={y} width={164} height={y === 296 ? 96 : 89} /><path d={Array.from({ length: 6 }, (_, r) => `M${x + 8} ${y + 15 * (r + 1)}h164` + Array.from({ length: 5 }, (_, c) => `M${x + 24 + c * 32 + (r % 2) * 14} ${y + 15 * r}v15`).join('')).join('')} /></g>)}<path class="b-gap" d="M196 224h56v40h-56z M404 224h56v40h-56z M196 128h56v40h-56z M404 128h56v40h-56z M404 320h56v40h-56z M214 332h42v60h-42z" /><path class="b-wire" d="M330 392V104M330 146h-60M330 242h-60M330 146h62M330 242h62M330 330h62" /></g>
+    </svg>
+    <House home="four" finish="premium" />
+  </div>
+  <div class="build-side">
+    <ol class="build-steps">{stages.map(([title, text], i) => <li><button type="button" class={i === 5 ? 'is-on' : undefined} aria-pressed={i === 5 ? 'true' : 'false'} data-build-step={i}><b aria-hidden="true">{i + 1}</b><span>{title}</span></button><p>{text}</p></li>)}</ol>
+    <div class="controls build-controls"><button class="round-btn" type="button" aria-label="Previous stage" data-build-prev><Icon name="left" /></button><div class="rail"><span data-build-rail></span></div><button class="round-btn" type="button" aria-label="Next stage" data-build-next><Icon name="right" /></button></div>
+  </div>
+</section>

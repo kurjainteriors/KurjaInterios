@@ -1,0 +1,29 @@
+name: "The Timber House"
+type: home
+order: 5
+headline: "Wood, white and plenty of light"
+summary: "A living room framed in wood, with a ceiling to match. The kitchen opens beside it, so nobody has to cook alone."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 1650
+  location: "Vijayanagar, Bengaluru"
+  kind: "3 BHK apartment"
+  year: 2023
+rooms: "Living and kitchen"
+look: "Warm wood with white marble"
+# The first photo is the cover.
+photos:
+  - src: ./living-room.webp
+    caption: "Living room"
+  - src: ./kitchen.webp
+    caption: "Kitchen"
+  - src: ./tv-wall.webp
+    caption: "TV wall"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "living-room.webp", x: 29, y: 44, width: 11.5, name: "Warm wood" }
+  - { photo: "living-room.webp", x: 50, y: 22, width: 8.4, name: "White marble" }
+  - { photo: "kitchen.webp", x: 20, y: 85, width: 12.0, name: "Ribbed counter" }
+  - { photo: "living-room.webp", x: 58, y: 46, width: 10.5, name: "Wood and marble" }

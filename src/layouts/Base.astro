@@ -1,0 +1,86 @@
+---
+import '@fontsource/cormorant-garamond/latin-500.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '../styles/fonts.css';
+import '../styles/base.css';
+import '../styles/mobile.css';
+import '../styles/desktop.css';
+import '../styles/nav.css';
+import enquiryStyles from '../styles/enquiry.css?url';
+import footerStyles from '../styles/footer.css?url';
+import displayFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import italicFont from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2?url';
+import bodyFont from '../assets/fonts/geist-400-500.woff2?url';
+import BookingDialog from '../components/BookingDialog.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import type { Closing } from '../data/content';
+import { type PageInfo, pageGraph } from '../data/schema';
+import { pagePath, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Which closing invitation to show above the footer. Leave out on pages that have their own form. */
+  closing?: Closing;
+  hasForm?: boolean;
+  noindex?: boolean;
+  bodyClass?: string;
+  /** The picture shown when the link is shared, 1200 by 630. */
+  image?: string;
+  imageAlt?: string;
+  /** What kind of page this is, for search engines. */
+  page?: PageInfo;
+  schema?: Record<string, unknown>[];
+}
+const { title, description, closing, hasForm = false, noindex = false, bodyClass, image = '/og.jpg', imageAlt = 'Kurja Interior Space. Come home to something beautiful.', page = {}, schema = [] } = Astro.props;
+/** Styles for the footer and the booking form. They load just before those parts, so the first screen need not wait for them. */
+const laterStyles = [enquiryStyles, footerStyles];
+const canonical = new URL(pagePath(Astro.url), site.url).href;
+const share = new URL(image, site.url).href;
+// Escape "<" so copy can never close the script element early
+const json = !noindex && JSON.stringify(pageGraph(canonical, title, description, share, page, schema)).replaceAll('<', '\\u003c');
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <Fragment><meta name="robots" content="max-image-preview:large" /><link rel="canonical" href={canonical} /></Fragment>}
+    {site.verify.google && <meta name="google-site-verification" content={site.verify.google} />}
+    {site.verify.bing && <meta name="msvalidate.01" content={site.verify.bing} />}
+    <meta name="theme-color" content="#f5f1de" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={italicFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {json && <script is:inline type="application/ld+json" set:html={json} />}
+  </head>
+  <body class={bodyClass}>
+    {hasForm && laterStyles.map((href) => <link rel="stylesheet" href={href} />)}
+    <Header />
+    <main id="main" tabindex="-1"><slot /></main>
+    {!hasForm && laterStyles.map((href) => <link rel="stylesheet" href={href} />)}
+    <Footer closing={closing} />
+    {!hasForm && <BookingDialog />}
+    <script src="../scripts/reveal.ts"></script>
+  </body>
+</html>

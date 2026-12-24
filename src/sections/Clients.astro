@@ -1,0 +1,20 @@
+---
+import { getImage } from 'astro:assets';
+import { clients } from '../data/content';
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/clients/*.webp', { eager: true });
+const logos = await Promise.all(clients.map(async (client) => {
+  const src = files[`../assets/clients/${client.file}.webp`]!.default;
+  const image = await getImage({ src, height: Math.min(src.height, client.height * 2), format: 'webp' });
+  return { ...client, src: image.src, width: Math.round((src.width / src.height) * client.height) };
+}));
+---
+<section class="clients">
+  <p>Trusted by</p>
+  <div class="clients-window">
+    {[false, true].map((copy) => (
+      <div class="clients-row" aria-hidden={copy ? 'true' : undefined}>
+        {logos.map((logo) => <img class:list={['client-logo', `client-h-${logo.height}`, `client-logo-${logo.file}`]} src={logo.src} width={logo.width} height={logo.height} alt={copy ? '' : logo.name} loading="lazy" decoding="async" />)}
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+/** A project on a row of its own, with its cover running to the edge of the screen. */
+import { type Project, getCover, getHighlights } from '../../data/projects';
+import { getSamples } from '../../data/samples';
+import Photo from '../Photo.astro';
+import Samples from '../Samples.astro';
+import Meta from './Meta.astro';
+interface Props { project: Project; flip?: boolean }
+const { project, flip = false } = Astro.props;
+const { name, type, headline } = project.data;
+const cover = getCover(project);
+const samples = await getSamples(project);
+const [second] = getHighlights(project);
+---
+<a class:list={['work', 'work-feature', flip && 'work-feature-flip']} href={`/portfolio/${project.id}`} data-reveal data-type={type}>
+  <span class="work-frame"><span class="work-photo"><Photo src={cover.src} alt={`${name}, ${cover.caption.toLowerCase()}`} sizes="(min-width: 900px) 62vw, 100vw" focus={cover.focus} /></span><Samples samples={samples} class="samples-large" /></span>
+  <span class="work-text">
+    {second && <span class="work-photo work-second"><Photo src={second.src} alt={`${name}, ${second.caption.toLowerCase()}`} sizes="420px" focus={second.focus} /></span>}
+    <span class="card-title title-large">{headline}</span>
+    <Meta project={project} />
+    <span class="work-more">Walk through this {type === 'home' ? 'home' : 'office'} <span class="arrow" aria-hidden="true">→</span></span>
+  </span>
+</a>

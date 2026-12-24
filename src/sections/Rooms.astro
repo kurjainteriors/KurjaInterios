@@ -1,0 +1,25 @@
+---
+import BookButton from '../components/BookButton.astro';
+import Photo from '../components/Photo.astro';
+import { rooms } from '../data/content';
+import { photo } from '../data/projects';
+const first = rooms[0]!;
+---
+<section class="section wrap rooms" data-rooms>
+  <div>
+    <h2 class="display size-2" data-reveal>Which room is on your <em>mind?</em></h2>
+    <div class="chips" role="group" aria-label="Choose a room">
+      {rooms.map((room, i) => <button class:list={['chip', i === 0 && 'is-on']} type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-room={room.name} data-line={room.line} data-project={room.project} data-room-kind={room.kind}>{room.name}</button>)}
+    </div>
+  </div>
+  <div class="rooms-right">
+    <div class="stage rooms-photo" data-reveal>
+      {rooms.map((room, i) => <div class:list={['room-photo', i === 0 && 'is-on']} aria-hidden={i === 0 ? 'false' : 'true'} data-room-photo><Photo src={photo(room.photo)} alt={`${room.name} at ${room.project}`} focus={room.focus} sizes="(min-width: 900px) 750px, 100vw" /></div>)}
+    </div>
+    <div class="rooms-foot">
+      <div aria-live="polite"><p class="line" data-room-line>{first.line}</p><p data-room-project>Seen at {first.project}</p></div>
+      <BookButton class="btn btn-outline" kind={first.kind} about={first.name} data-room-book>Plan my {first.name.toLowerCase()}</BookButton>
+    </div>
+  </div>
+</section>
+<script src="../scripts/rooms.ts"></script>

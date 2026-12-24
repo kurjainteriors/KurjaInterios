@@ -1,0 +1,8 @@
+---
+/** One answer tile. `office` is the wording used when the enquiry is about a workplace. */
+import EnquiryIcon from './EnquiryIcon.astro';
+import Icon from './Icon.astro';
+interface Props { group: 'kind' | 'home' | 'kitchen' | 'office' | 'stage'; id: string; label: string; office?: string }
+const { group, id, label, office } = Astro.props;
+---
+<button class="choice" type="button" aria-pressed="false" data-choice={group} data-value={id} data-home={office && label} data-office={office}><EnquiryIcon group={group} name={id} /><span data-label>{label}</span><i class="choice-tick" aria-hidden="true"><Icon name="tick" size={16} /></i></button>

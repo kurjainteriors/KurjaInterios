@@ -1,0 +1,9 @@
+---
+/** Name, place and area. Shows the name alone until the project's facts are confirmed. */
+import { type Project, getFacts } from '../../data/projects';
+interface Props { project: Project }
+const { project } = Astro.props;
+const facts = getFacts(project);
+const city = facts?.location.slice(facts.locality.length);
+---
+<span class="card-meta"><span class="meta-name">{project.data.name}</span>{facts && <Fragment><span class="meta-place">{facts.locality}{city && <span class="meta-city">{city}</span>}</span><span class="meta-area">{facts.area}</span></Fragment>}</span>

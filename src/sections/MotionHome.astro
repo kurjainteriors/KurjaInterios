@@ -1,0 +1,70 @@
+---
+/** The scroll-led homepage experiment. Switch it on with site.homepage = 'motion'. */
+import '../styles/motion.css';
+import navy from '../assets/home/bedroom-navy.webp';
+import teal from '../assets/home/bedroom-teal.webp';
+import BookButton from '../components/BookButton.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { quotes, rooms } from '../data/content';
+import { getProjects, photo } from '../data/projects';
+
+const projects = await getProjects();
+const stack = ['grove-house', 'jhoola-house', 'piano-house', 'quiet-house', 'halo-office'].map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
+const ring = ['living', 'kitchen', 'bed', 'pooja', 'kids'].map((id) => rooms.find((r) => r.id === id)!);
+const say = [
+  { text: 'We listen to how you live,', photo: 'jhoola-house/living-room-with-swing' },
+  { text: 'from morning chai to full-house Sundays. We design every corner around it.', photo: 'sage-house/kitchen' },
+  { text: 'Then we deliver, within your timeline and budget.', photo: 'arch-house/entrance' },
+];
+const rows = [[quotes[0], quotes[1], quotes[3]], [quotes[2], quotes[4]]];
+---
+<div data-motion>
+  <section class="fly" data-scene="hero"><div class="pinned fly-stage">
+    <div class="fly-sun" data-part="sun" aria-hidden="true"></div>
+    <canvas class="fly-flock" data-flock="hero" aria-hidden="true"></canvas>
+    <div class="fly-portal" data-part="portal"><Photo src={photo('stairway-house/living-room')} alt="A living room by Kurja, seen through an arched window" sizes="(min-width: 900px) 100vw, 130vh" priority /></div>
+    <h1 class="fly-title"><span data-part="left">Come home</span>{' '}<span data-part="right">to something <em>beautiful</em>.</span></h1>
+    <div class="fly-cta" data-part="cta"><p>Homes and workplaces in Bengaluru and across India, designed around the people in them.</p><BookButton /></div>
+    <div class="fly-inside" data-part="inside"><p>Step in. Stay a while.</p></div>
+    <p class="fly-hint" data-part="hint" aria-hidden="true">Scroll to step inside</p>
+  </div></section>
+
+  <section class="say wrap" data-scene="say"><p class="display say-text">
+    {say.map(({ text, photo: id }) => <Fragment>{text.split(' ').map((word) => <Fragment><span class="word">{word}</span>{' '}</Fragment>)}<span class="say-photo" aria-hidden="true"><Photo src={photo(id)} alt="" sizes="130px" /></span>{' '}</Fragment>)}
+  </p></section>
+
+  <section class="carousel" data-scene="rooms"><div class="pinned carousel-stage">
+    <h2 class="display size-2 carousel-title">Which room is on your <em>mind?</em></h2>
+    <div class="carousel-ring">{ring.map((room) => <button class="carousel-card" type="button" aria-label={room.name} data-ring data-line={room.line} data-ring-kind={room.kind}><Photo src={photo(room.photo)} alt="" focus={room.focus} sizes="(min-width: 900px) 360px, 62vw" /></button>)}</div>
+    <div class="carousel-text" aria-live="polite"><p class="display size-3" data-ring-name>{ring[0]!.name}</p><p class="text" data-ring-line>{ring[0]!.line}</p></div>
+    <div class="carousel-actions">
+      <button class="round-btn" type="button" aria-label="Previous room" data-ring-prev><Icon name="left" /></button>
+      <BookButton kind="room" about={ring[0]!.name} data-ring-book>Plan my {ring[0]!.name.toLowerCase()}</BookButton>
+      <button class="round-btn" type="button" aria-label="Next room" data-ring-next><Icon name="right" /></button>
+    </div>
+  </div></section>
+
+  <section class="stack wrap">
+    <div class="section-head"><h2 class="display size-2" data-reveal>Come, step <em>inside</em>.</h2><a class="link" href="/portfolio">See all projects</a></div>
+    {stack.map(({ id, data }) => (
+      <a class="stack-card" href={`/portfolio/${id}`} data-stack><div class="stack-photo">
+        <Photo src={data.photos[0]!.src} alt={`${data.name}, ${data.photos[0]!.caption.toLowerCase()}`} sizes="(min-width: 900px) 1280px, 100vw" />
+        <div class="stack-shade"></div><div class="stack-text"><span class="stack-title">{data.headline}</span><span class="stack-meta">{data.name}</span></div>
+      </div></a>
+    ))}
+  </section>
+
+  <section class="wipe on-dark" data-scene="wipe"><div class="pinned wipe-stage wrap">
+    <h2 class="display size-2 wipe-title">One room, <em>two moods</em>.</h2>
+    <div class="wipe-photo" data-part="wipe"><Photo src={navy} alt="The Teal House bedroom in navy" focus="42" sizes="100vw" /><div class="wipe-top"><Photo src={teal} alt="The same bedroom in teal" focus="42" sizes="100vw" /></div><div class="wipe-line" aria-hidden="true"></div></div>
+    <p class="wipe-labels"><span>Teal</span><span>Navy</span></p>
+  </div></section>
+
+  <section class="drift" data-scene="quotes">
+    <h2 class="display size-2 wrap" data-reveal>In our clients' <em>words</em>.</h2>
+    {rows.map((row) => <div class="drift-row" data-drift>{row.map(({ text, name, role }) => <figure class="drift-card"><blockquote>{text}</blockquote><figcaption>{name}, {role}</figcaption></figure>)}</div>)}
+  </section>
+</div>
+<script src="../scripts/flock.ts"></script>
+<script src="../scripts/motion.ts"></script>

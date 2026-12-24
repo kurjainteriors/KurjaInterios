@@ -1,0 +1,9 @@
+---
+/** Small material samples. They repeat what the photo shows, so screen readers skip them. */
+import { SAMPLE, type Sample } from '../data/samples';
+interface Props { samples: Sample[]; class?: string }
+const { samples, class: className } = Astro.props;
+---
+{samples.length > 0 && <span class:list={['samples', 'samples-tilted', className]} aria-hidden="true">
+  {samples.map(({ url }) => <img class="sample" src={url} alt="" width={SAMPLE.width} height={SAMPLE.height} loading="lazy" decoding="async" />)}
+</span>}

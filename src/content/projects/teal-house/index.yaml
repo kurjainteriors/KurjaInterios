@@ -1,0 +1,35 @@
+name: "The Teal House"
+type: home
+order: 2
+headline: "A living room full of sky"
+summary: "Tall windows light the living and dining room. Beyond it are a bedroom in teal and wood, and a walk-in wardrobe behind glass."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 3100
+  location: "Hebbal, Bengaluru"
+  kind: "4 BHK apartment"
+  year: 2025
+rooms: "Living, dining, kitchen, bedroom, wardrobe"
+look: "Teal, warm wood and black marble"
+# The first photo is the cover.
+photos:
+  - src: ./living-and-dining-room.webp
+    caption: "Living and dining room"
+  - src: ./bedroom-in-teal.webp
+    caption: "Bedroom in teal"
+  - src: ./kitchen.webp
+    caption: "Kitchen"
+  - src: ./walk-in-wardrobe.webp
+    caption: "Walk-in wardrobe"
+  - src: ./stone-vanity.webp
+    caption: "Stone vanity"
+  - src: ./dining-room.webp
+    caption: "Dining room"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "bedroom-in-teal.webp", x: 48, y: 60, width: 10.2, name: "Teal headboard" }
+  - { photo: "bedroom-in-teal.webp", x: 48, y: 34, width: 11.1, name: "Carved cream wall" }
+  - { photo: "stone-vanity.webp", x: 43, y: 80, width: 12.0, name: "Black marble" }
+  - { photo: "walk-in-wardrobe.webp", x: 50, y: 45, width: 13.9, name: "Smoked glass" }

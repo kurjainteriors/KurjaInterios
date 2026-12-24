@@ -1,0 +1,26 @@
+---
+/** Kitchens: five layouts seen from above. */
+const shapes = [
+  { id: 'straight', name: 'Straight', best: 'Studios and compact apartments', text: 'Everything along one wall. It keeps the floor open, and suits one cook at a time.', walls: 'M40 40h320v52H40z', points: [[84, 66], [204, 66], [320, 66]] },
+  { id: 'l', name: 'L-shaped', best: 'Most 2 and 3 BHK homes', text: 'Two walls meet at a corner. You get a long counter, and often room for a small table.', walls: 'M40 40h320v52H92v148H40z', points: [[66, 196], [190, 66], [320, 66]] },
+  { id: 'u', name: 'U-shaped', best: 'Families who cook every day', text: 'Counters on three sides, so everything is a step away. It needs a room of its own.', walls: 'M40 40h320v200h-52V92H92v148H40z', points: [[66, 176], [200, 66], [334, 176]] },
+  { id: 'parallel', name: 'Parallel', best: 'Long, narrow kitchens', text: 'Two counters face each other. Wash and chop on one side, cook on the other.', walls: 'M40 40h320v52H40z M40 188h320v52H40z', points: [[110, 66], [270, 66], [200, 214]] },
+  { id: 'island', name: 'Island', best: 'Open kitchens in larger homes', text: 'A counter in the middle, where people gather and someone always ends up helping.', walls: 'M40 40h320v52H40z M126 156h148v60H126z', points: [[84, 66], [300, 66], [200, 186]] },
+];
+const labels = ['Fridge', 'Sink', 'Hob'];
+---
+<section class="wrap shapes" data-shapes data-shape="l">
+  <div class="shapes-plan">
+    <svg viewBox="0 0 400 280" role="img" aria-label="Kitchen plan seen from above">
+      <path class="s-floor" d="M34 34h332v212H34z" />
+      {shapes.map(({ id, walls, points }) => <g data-for={id}><path class="s-counter" d={walls} /><path class="s-walk" pathLength="1" d={`M${points.map((p) => p.join(' ')).join('L')}z`} />{points.map(([x, y], i) => <g transform={`translate(${x} ${y})`}><circle class={`s-point is-${i}`} r="15" />{i === 0 ? <path class="s-mark" d="M-4-7h8V7h-8zM-4-1h8" /> : i === 1 ? <path class="s-mark" d="M-7-4h14v6q0 4-4 4h-6q-4 0-4-4z" /> : <path class="s-mark" d="M-5-5h.1M5-5h.1M-5 5h.1M5 5h.1" />}</g>)}</g>)}
+    </svg>
+    <ul class="shapes-key" aria-hidden="true">{labels.map((l, i) => <li><i class={`is-${i}`}></i>{l}</li>)}</ul>
+  </div>
+  <div class="shapes-side">
+    <h2 class="display size-2" data-reveal>Which shape is <em>yours</em>?</h2>
+    <p class="text">The dotted line is your walk between the fridge, the sink and the hob. Shorter is kinder to your feet.</p>
+    <fieldset><legend class="est-said">Kitchen shape</legend><div class="est-picks">{shapes.map(({ id, name }) => <label class="est-pick"><input type="radio" name="kitchen-shape" value={id} /><span>{name}</span></label>)}</div></fieldset>
+    <div class="shapes-words">{shapes.map(({ id, name, best, text }) => <div data-for={id}><h3 class="display size-3">{name}</h3><p class="shapes-best">{best}</p><p class="text">{text}</p></div>)}</div>
+  </div>
+</section>

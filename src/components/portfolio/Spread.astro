@@ -1,0 +1,24 @@
+---
+/** A project told with three photos side by side. */
+import { type Project, getCover, getHighlights } from '../../data/projects';
+import { getSamples } from '../../data/samples';
+import Photo from '../Photo.astro';
+import Samples from '../Samples.astro';
+import Meta from './Meta.astro';
+interface Props { project: Project }
+const { project } = Astro.props;
+const { name, type, headline } = project.data;
+const cover = getCover(project);
+const samples = await getSamples(project);
+const [left, right] = getHighlights(project);
+if (!left || !right) throw new Error(`${name} needs two photos besides its cover for this layout`);
+---
+<a class="work work-spread" href={`/portfolio/${project.id}`} data-reveal data-type={type}>
+  <span class="work-photo work-arch spread-left"><Photo src={left.src} alt={`${name}, ${left.caption.toLowerCase()}`} sizes="(min-width: 900px) 310px, 50vw" focus={left.focus} /></span>
+  <span class="work-frame spread-main"><span class="work-photo"><Photo src={cover.src} alt={`${name}, ${cover.caption.toLowerCase()}`} sizes="(min-width: 900px) 630px, 100vw" focus={cover.focus} /></span><Samples samples={samples} class="samples-large" /></span>
+  <span class="work-photo spread-right"><Photo src={right.src} alt={`${name}, ${right.caption.toLowerCase()}`} sizes="(min-width: 900px) 310px, 50vw" focus={right.focus} /></span>
+  <span class="spread-text">
+    <span class="card-title title-large">{headline}</span>
+    <span><Meta project={project} /><span class="work-more">Walk through this {type === 'home' ? 'home' : 'office'} <span class="arrow" aria-hidden="true">→</span></span></span>
+  </span>
+</a>

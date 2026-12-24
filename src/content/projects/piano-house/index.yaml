@@ -1,0 +1,35 @@
+name: "The Piano House"
+type: home
+order: 9
+headline: "Art, books and a grand piano"
+summary: "Orange chairs, a wall of books and a music room with a grand piano. A home made for long evenings."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 5400
+  location: "Sadashivanagar, Bengaluru"
+  kind: "Independent home"
+  year: 2025
+rooms: "Living, dining, study, music room"
+look: "Orange, olive and brass light"
+# The first photo is the cover.
+photos:
+  - src: ./living-room.webp
+    caption: "Living room"
+  - src: ./study.webp
+    caption: "Study"
+  - src: ./music-room.webp
+    caption: "Music room"
+  - src: ./lounge-and-dining.webp
+    caption: "Lounge and dining"
+  - src: ./entrance-lounge.webp
+    caption: "Entrance lounge"
+  - src: ./meeting-room.webp
+    caption: "Meeting room"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "living-room.webp", x: 30, y: 82, width: 8.3, name: "Orange chairs" }
+  - { photo: "entrance-lounge.webp", x: 50, y: 45, width: 10.2, name: "Patterned screen" }
+  - { photo: "study.webp", x: 45, y: 80, width: 11.1, name: "Olive chairs" }
+  - { photo: "study.webp", x: 33, y: 40, width: 12.0, name: "Lit shelves" }

@@ -1,0 +1,55 @@
+---
+import BookButton from '../../components/BookButton.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import Build from '../../components/service/Build.astro';
+import Handover from '../../components/service/Handover.astro';
+import Homes from '../../components/service/Homes.astro';
+import Seats from '../../components/service/Seats.astro';
+import Shapes from '../../components/service/Shapes.astro';
+import { confirmed as ratesConfirmed } from '../../data/estimate';
+import { getProjects, photo, showDrafts } from '../../data/projects';
+import { phonePhotos } from '../../data/phone-photos';
+import { type ServicePage, servicePages } from '../../data/service-pages';
+import { servicePageNodes } from '../../data/schema';
+import Base from '../../layouts/Base.astro';
+import '../../styles/estimate.css';
+import '../../styles/service-page.css';
+export const getStaticPaths = () => servicePages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+interface Props { page: ServicePage }
+const { page } = Astro.props;
+const { slug, heading, includes, work, faqs } = page;
+const all = await getProjects();
+const works = (work?.projects ?? []).map((pick) => {
+  const [id, file, title] = typeof pick === 'string' ? [pick] : pick;
+  const project = all.find((p) => p.id === id);
+  if (!project) throw new Error(`No project called "${id}"`);
+  const { name, headline, photos } = project.data;
+  return { id, name, title: title ?? headline, src: file ? photo(`${id}/${file}`) : photos[0]!.src, alt: `${name}, ${title ? title.charAt(0).toLowerCase() + title.slice(1) : photos[0]!.caption.toLowerCase()}` };
+});
+const others = servicePages.filter((p) => p.slug !== slug);
+const estimator = ratesConfirmed || showDrafts;
+const questions = faqs.filter(({ confirm }) => !confirm || showDrafts).map(({ q, a, estimator: live }) => ({ q, a: (estimator && live) || a }));
+---
+<Base title={page.title} description={page.description} closing="services" page={{ crumb: page.name, parent: { name: 'Services', path: '/services' } }} schema={servicePageNodes(page, questions)} image={`/og-${slug}.jpg`} imageAlt={`${page.name} in Bangalore, by Kurja Interior Space`}>
+  <div class="sp">
+    <section class:list={['wrap sp-hero', !page.photo && 'is-drawn']}>
+      <nav class="sp-trail" aria-label="Breadcrumb"><a href="/services">Services</a><span aria-hidden="true">/</span><span aria-current="page">{page.name}</span></nav>
+      <h1 class="display" data-enter>{heading[0]}<em>{heading[1]}</em>{heading[2]}</h1>
+      <div class="sp-lead" data-enter><p class="text">{page.lead}</p><div class="sp-actions"><BookButton kind={page.kind} about={page.about}>{page.action}</BookButton>{estimator && (slug === 'home-interiors' || slug === 'turnkey-interiors') && <a class="link" href="/contact#estimate">Estimate the cost</a>}</div><p class="sp-where"><Icon name="pin" size={18} />Based in Bengaluru, working across India</p></div>
+      {page.photo && <div class="sp-photo" data-enter><Photo src={photo(page.photo.photo)} alt={page.photo.alt} focus={page.photo.focus} sizes="(min-width: 900px) 1280px, 130vw" priority phone={phonePhotos.find((id) => id === slug)} /></div>}
+    </section>
+    {slug === 'home-interiors' ? <Homes /> : slug === 'office-interiors' ? <Seats /> : slug === 'modular-kitchens' ? <Shapes /> : slug === 'turnkey-interiors' ? <Handover /> : <Build />}
+    <section class="wrap sp-includes">
+      <h2 class="display size-2" data-reveal>{includes.heading[0]}<em>{includes.heading[1]}</em>{includes.heading[2]}</h2>
+      <dl>{includes.items.map(([name, text]) => <div data-reveal><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+    {work && <section class="wrap sp-work"><h2 class="display size-2" data-reveal>{work.heading[0]}<em>{work.heading[1]}</em>{work.heading[2]}</h2><div class="sp-cards">{works.map(({ id, name, title, src, alt }) => <a class="sp-card" href={`/portfolio/${id}`}><span class="sp-card-photo"><Photo src={src} alt={alt} sizes="(min-width: 900px) 410px, 80vw" /></span><span class="card-title">{title}</span><span class="card-meta">{name}</span></a>)}</div></section>}
+    <section class="wrap sp-faq">
+      <h2 class="display size-2" data-reveal>Questions we <em>often</em> hear.</h2>
+      <div>{questions.map(({ q, a }, i) => <details open={i === 0}><summary><h3>{q}</h3><i aria-hidden="true"></i></summary><p>{a}</p></details>)}</div>
+    </section>
+    <nav class="wrap sp-more" aria-label="Other services"><h2 class="display size-3">We also do</h2><ul>{others.map(({ slug: to, name, card }) => <li><a href={`/services/${to}`}><b>{name}</b><span>{card}</span><i aria-hidden="true">→</i></a></li>)}</ul></nav>
+  </div>
+</Base>
+<script src="../../scripts/service.ts"></script>

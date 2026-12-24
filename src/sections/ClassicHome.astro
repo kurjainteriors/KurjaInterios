@@ -1,0 +1,14 @@
+---
+import { confirmed as ratesConfirmed } from '../data/estimate';
+import { showDrafts } from '../data/projects';
+import Budget from './Budget.astro';
+import Clients from './Clients.astro';
+import Compare from './Compare.astro';
+import Door from './Door.astro';
+import Hero from './Hero.astro';
+import Quotes from './Quotes.astro';
+import Rooms from './Rooms.astro';
+import Steps from './Steps.astro';
+import Work from './Work.astro';
+---
+<Hero /><Clients /><Rooms />{(ratesConfirmed || showDrafts) && <Budget />}<Door /><Work /><Quotes /><Compare /><Steps />

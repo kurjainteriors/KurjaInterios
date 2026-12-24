@@ -1,0 +1,15 @@
+---
+/** The way into the house construction page. */
+import '../styles/estimate.css';
+import House from '../components/House.astro';
+---
+<section class="wrap service ground">
+  <div class="budget-panel">
+    <div class="budget-text">
+      <h2 class="display size-2" data-reveal>Starting with an empty <em>plot</em>?</h2>
+      <p class="text">We build houses too. Plans, approvals, structure and interiors, with one team from the first line to the front door, in Bengaluru and other cities in India.</p>
+      <a class="btn btn-primary" href="/services/house-construction">See how we build <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="budget-stage"><House home="villa" finish="premium" /></div>
+  </div>
+</section>

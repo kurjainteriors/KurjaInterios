@@ -1,0 +1,29 @@
+name: "The Lofty House"
+type: home
+order: 12
+headline: "High ceilings and tall curtains"
+summary: "A double-height living room with curtains to match, and a bedroom in deep blue and bronze."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 3800
+  location: "Yelahanka, Bengaluru"
+  kind: "Villa"
+  year: 2023
+rooms: "Double-height living, bedroom"
+look: "Marble, bronze and deep blue"
+# The first photo is the cover.
+photos:
+  - src: ./double-height-living-room.webp
+    caption: "Double-height living room"
+  - src: ./living-room.webp
+    caption: "Living room"
+  - src: ./bedroom.webp
+    caption: "Bedroom"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "bedroom.webp", x: 50, y: 38, width: 15.7, name: "Inlaid marble" }
+  - { photo: "bedroom.webp", x: 50, y: 63, width: 10.2, name: "Blue headboard" }
+  - { photo: "living-room.webp", x: 30, y: 50, width: 12.0, name: "Tall curtains" }
+  - { photo: "double-height-living-room.webp", x: 36, y: 45, width: 8.3, name: "Bronze shelves" }

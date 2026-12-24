@@ -1,0 +1,22 @@
+---
+/** A drawing of a real room, with the finished room opening through it. */
+import drawing from '../assets/services/living-room-drawing.webp';
+import BookButton from '../components/BookButton.astro';
+import Photo from '../components/Photo.astro';
+import { turnkey } from '../data/content';
+import { photo } from '../data/projects';
+const sizes = '(min-width: 900px) 1280px, 160vw';
+const start = 1;
+---
+<section class="wrap service" data-turnkey>
+  <div class="turnkey-head"><h2 class="display size-2" data-reveal>Turnkey interiors, from drawing to <em>done</em>.</h2><p class="text">{turnkey.text}</p></div>
+  <div class="turnkey-stage" data-stage={start} data-turnkey-stage>
+    <Photo src={drawing} alt="A drawing of the living and dining room at The Teal House" sizes={sizes} />
+    <div class="turnkey-room"><Photo src={photo(turnkey.photo)} alt="The same room, finished" sizes={sizes} /></div>
+  </div>
+  <div class="turnkey-steps" role="group" aria-label="Stages of a turnkey project">
+    {turnkey.stages.map(({ title, text }, i) => <button class:list={['turnkey-step', i <= start && 'is-past']} type="button" aria-pressed={i === start ? 'true' : 'false'} data-turnkey-step><span class="turnkey-line" aria-hidden="true"><i></i></span><span class="turnkey-name">{title}</span><span class="turnkey-words">{text}</span></button>)}
+  </div>
+  <div class="turnkey-foot"><BookButton class="btn btn-outline" kind="home" about="Turnkey interiors">{turnkey.action}</BookButton><a class="link service-link" href="/services/turnkey-interiors">What turnkey includes</a><p class="turnkey-note">The drawing is illustrated from a photo of the room.</p></div>
+</section>
+<script src="../scripts/turnkey.ts"></script>

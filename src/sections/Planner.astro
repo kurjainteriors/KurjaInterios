@@ -1,0 +1,27 @@
+---
+/** A floor plan to choose rooms from. Chosen rooms fill with a real one, and go into the booking form. */
+import tallRooms from '../assets/services/plan-tall-rooms.svg?url';
+import tallWalls from '../assets/services/plan-tall-walls.svg?url';
+import wideRooms from '../assets/services/plan-wide-rooms.svg?url';
+import wideWalls from '../assets/services/plan-wide-walls.svg?url';
+import BookButton from '../components/BookButton.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { planRooms } from '../data/content';
+import { photo } from '../data/projects';
+const wide = '(min-width: 900px)';
+const [first] = planRooms;
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+---
+<section class="wrap" aria-label="Choose your rooms"><div class="planner" data-planner>
+  <div class="plan" role="group" aria-label="Rooms on the floor plan">
+    <picture class="plan-floor"><source media={wide} srcset={wideRooms} /><img src={tallRooms} alt="" /></picture>
+    {planRooms.map(({ id, name, full, photo: file, focus }, i) => <button class={`plan-room plan-${id}`} type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-room-name={full}><span class="plan-photo"><Photo src={photo(file)} alt="" sizes="(min-width: 900px) 500px, 60vw" focus={focus} /></span><span class="plan-name">{name}</span><span class="plan-tick"><Icon name="tick" size={14} /></span></button>)}
+    <picture class="plan-walls"><source media={wide} srcset={wideWalls} /><img src={tallWalls} alt="" fetchpriority="high" /></picture>
+  </div>
+  <div class="planner-foot">
+    <div aria-live="polite"><p class="card-title planner-title" data-planner-title>{capital(first!.full)}</p><p class="card-meta" data-planner-hint>Tap a room to add it, or tap again to take it out.</p></div>
+    <div class="planner-actions"><button class="link" type="button" data-planner-all>Choose the whole home</button><BookButton kind="room" about={capital(first!.full)} data-planner-book>Plan my {first!.full}</BookButton></div>
+  </div>
+</div></section>
+<script src="../scripts/planner.ts"></script>

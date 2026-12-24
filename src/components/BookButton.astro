@@ -1,0 +1,7 @@
+---
+/** Opens the booking form. Without JavaScript it is a normal link to the contact page. */
+import type { Kind } from '../data/enquiry';
+interface Props { class?: string; kind?: Kind; about?: string; arrow?: boolean; [attr: `data-${string}`]: string | boolean | undefined }
+const { class: className = 'btn btn-primary', kind, about, arrow = true, ...rest } = Astro.props;
+---
+<a class={className} href="/contact#booking" data-book data-kind={kind} data-about={about} data-astro-prefetch="false" {...rest}><span data-label><slot>Book a free consultation</slot></span>{arrow && <span class="arrow" aria-hidden="true">→</span>}</a>

@@ -1,0 +1,19 @@
+---
+/** A project in a pair or a trio. */
+import { type Project, getCover } from '../../data/projects';
+import { getSamples } from '../../data/samples';
+import Photo from '../Photo.astro';
+import Samples from '../Samples.astro';
+import Meta from './Meta.astro';
+interface Props { project: Project; place: 'pair-a' | 'pair-b' | 'flip-a' | 'flip-b' | 'trio-a' | 'trio-b' | 'trio-c' }
+const { project, place } = Astro.props;
+const { name, type, headline } = project.data;
+const cover = getCover(project);
+const samples = await getSamples(project);
+const sizes = place.startsWith('trio') ? `(min-width: 900px) 410px, ${place === 'trio-c' ? '100vw' : '50vw'}` : `(min-width: 900px) ${place === 'pair-b' || place === 'flip-a' ? 740 : 530}px, 50vw`;
+---
+<a class:list={['work', 'work-tile', `work-${place}`]} href={`/portfolio/${project.id}`} data-reveal data-type={type}>
+  <span class="work-frame"><span class="work-photo"><Photo src={cover.src} alt={`${name}, ${cover.caption.toLowerCase()}`} sizes={sizes} focus={cover.focus} /></span><Samples samples={samples} class="samples-small" /></span>
+  <span class="card-title">{headline}</span>
+  <Meta project={project} />
+</a>

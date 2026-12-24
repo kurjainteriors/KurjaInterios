@@ -1,0 +1,20 @@
+---
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+<Base page={{ crumb: 'Privacy' }} title="Privacy | Kurja Interior Space" description="What Kurja Interior Space does with the details you share on this website.">
+  <section class="page-head wrap"><h1 class="display size-1">Your <em>privacy</em>.</h1><p class="text">What happens to the details you share with us here.</p></section>
+  <section class="wrap prose">
+    <h2 class="display size-3">What we ask for</h2>
+    <p>When you book a consultation we ask for your name and phone number, what you would like designed, where you are with the place, and the best time to reach you. You can also add your area. Nothing is collected before you press the booking button.</p>
+    <p>The cost estimator asks for your WhatsApp number, and shares it with us together with the home, city and finish you chose.</p>
+    <h2 class="display size-3">How we use it</h2>
+    <p>We use these details to call or message you about your enquiry, and for nothing else. We do not sell them.</p>
+    <h2 class="display size-3">Where it goes</h2>
+    <p>Your enquiry is emailed to our team, or sent by you on WhatsApp. This website keeps no copy of its own. It is hosted by Cloudflare, which processes technical data such as your IP address to deliver the site and protect it from misuse.</p>
+    <h2 class="display size-3">Cookies</h2>
+    <p>This website sets no advertising or analytics cookies.</p>
+    <h2 class="display size-3">Your choices</h2>
+    <p>To see, correct or delete the details we hold about you, or to withdraw your consent, write to <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.</p>
+  </section>
+</Base>

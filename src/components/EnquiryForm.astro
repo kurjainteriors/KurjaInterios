@@ -1,0 +1,99 @@
+---
+/**
+ * The enquiry form, used in the booking window and on the contact page.
+ * On the contact page (`letter`), a note beside it writes itself as people answer.
+ */
+import { areas, details, kinds, rooms, slots, stages } from '../data/enquiry';
+import { site } from '../data/site';
+import Choice from './Choice.astro';
+import Icon from './Icon.astro';
+import Letter from './Letter.astro';
+interface Props { letter?: boolean }
+const { letter = false } = Astro.props;
+const submit = letter ? 'Send my note' : 'Book my free consultation';
+const entries = <T extends object>(o: T) => Object.entries(o) as [keyof T & string, T[keyof T]][];
+---
+<form class:list={['enquiry-form', letter && 'has-letter']} method="post" action="/api/enquiry" novalidate data-enquiry-form>
+  <noscript><p class="enquiry-noscript">This form needs JavaScript. Please call <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a> or <a href={site.whatsapp}>message us on WhatsApp</a>.</p></noscript>
+  <div class:list={[letter && 'note-grid']} data-asking>
+    {letter && <Letter />}
+    <div class:list={['enquiry', letter && 'enquiry-compact']} data-tray>
+      <div class="enquiry-progress"><div class="enquiry-bars" aria-hidden="true">{[0, 1, 2, 3].map((i) => <i class:list={[i === 0 && 'is-on']}></i>)}</div><span class="enquiry-count" aria-live="polite"><span data-step-number>1</span> of 4</span></div>
+      {!letter && <div class="answer-trail" data-trail hidden></div>}
+      {!letter && <template data-trail-chip><button class="answer-chip" type="button"><span></span><Icon name="edit" size={14} /></button></template>}
+
+      <fieldset data-step="kind">
+        <legend class="enquiry-question" tabindex="-1">What would you like us to design?</legend>
+        <div class="choices">{entries(kinds).map(([id, label]) => <Choice group="kind" id={id} label={label} />)}</div>
+      </fieldset>
+
+      {entries(details).map(([kind, { question, answers }]) => (
+        <fieldset data-step={kind} hidden>
+          <legend class="enquiry-question" tabindex="-1">{question}</legend>
+          <div class="choices">{entries(answers).map(([id, label]) => <Choice group={kind} id={id} label={label} />)}</div>
+        </fieldset>
+      ))}
+
+      <fieldset data-step="room" hidden>
+        <legend class="enquiry-question" tabindex="-1">Which rooms?</legend>
+        <p class="enquiry-hint">Choose as many as you like.</p>
+        <div class="choice-pills">{entries(rooms).map(([id, label]) => <button class="choice-pill" type="button" aria-pressed="false" data-room-option={id}><i aria-hidden="true"><Icon name="tick" size={16} /></i>{label}</button>)}</div>
+        <button class="btn btn-light enquiry-go" type="button" data-rooms-next hidden><span data-label>Next</span><span class="arrow" aria-hidden="true">→</span></button>
+      </fieldset>
+
+      <fieldset data-step="stage" hidden>
+        <legend class="enquiry-question" tabindex="-1">Where are you with the <span data-place>home</span>?</legend>
+        <div class="choices">{entries(stages).map(([id, { home, office }]) => <Choice group="stage" id={id} label={home} office={office} />)}</div>
+      </fieldset>
+
+      <fieldset data-step="reach" hidden>
+        <legend class="enquiry-question" tabindex="-1">How may we reach you?</legend>
+        <div class="enquiry-fields">
+          <div class="enquiry-field">
+            <label for="enquiry-name">Your name</label>
+            <div class="enquiry-input"><input id="enquiry-name" name="name" type="text" autocomplete="name" enterkeyhint="next" maxlength="80" required aria-describedby="enquiry-name-error" /><i class="input-tick" aria-hidden="true"><Icon name="tick" size={16} /></i></div>
+            <p class="enquiry-error" id="enquiry-name-error" hidden>Please enter your name.</p>
+          </div>
+          <div class="enquiry-field">
+            <label for="enquiry-phone">Mobile number</label>
+            <div class="enquiry-input"><input id="enquiry-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" maxlength="20" required aria-describedby="enquiry-phone-error" /><i class="input-tick" aria-hidden="true"><Icon name="tick" size={16} /></i></div>
+            <p class="enquiry-error" id="enquiry-phone-error" hidden></p>
+          </div>
+          <div class="enquiry-field is-wide" role="group" aria-labelledby="enquiry-slot">
+            <span id="enquiry-slot">Best time to reach you</span>
+            <div class="choice-pills">{entries(slots).map(([id, label], i) => <button class:list={['choice-pill', i === 0 && 'is-on']} type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-slot-option={id}><i aria-hidden="true"><Icon name="tick" size={16} /></i>{label}</button>)}</div>
+          </div>
+          <div class="enquiry-field is-wide">
+            <label for="enquiry-area">Area and city <small>optional</small></label>
+            <div class="enquiry-input"><input id="enquiry-area" name="area" type="text" autocomplete="off" list="enquiry-areas" enterkeyhint="done" maxlength="80" placeholder="Whitefield, Bengaluru" /></div>
+            <datalist id="enquiry-areas">{areas.map((area) => <option value={area}></option>)}</datalist>
+          </div>
+          <div class="enquiry-trap" aria-hidden="true"><label for="enquiry-website">Leave this empty</label><input id="enquiry-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        </div>
+        <button class="btn btn-light enquiry-go" type="submit" data-submit><span data-label>{submit}</span><span class="arrow" aria-hidden="true">→</span></button>
+        <p class="enquiry-privacy">Free, and we use your number only for this enquiry. <a href="/privacy">Privacy</a></p>
+      </fieldset>
+
+      <div class="enquiry-nav" data-nav hidden>
+        <button class="text-btn" type="button" data-back><Icon name="left" size={18} />Back</button>
+        <button class="text-btn" type="button" data-skip>Not sure yet, skip</button>
+      </div>
+    </div>
+  </div>
+
+  <div class:list={['enquiry-done', letter && 'note-done']} data-done tabindex="-1" hidden>
+    {!letter && <div class="enquiry-tick"><Icon name="tick" size={28} /></div>}
+    <h2 class="enquiry-question" data-done-title>Thank you.</h2>
+    <div data-done-sent>
+      {letter && <p class="note-lore">In Rajasthan’s folk songs, the kurja carries messages home. Today, it carried yours to us.</p>}
+      <ol class="next-steps">
+        <li><b>1</b><span data-done-first></span></li>
+        <li><b>2</b><span>You talk through how you live and what you would love to have.</span></li>
+        <li><b>3</b><span>We turn it into a design blueprint.</span></li>
+      </ol>
+    </div>
+    <p class="enquiry-handoff" data-done-handoff hidden>Your details are filled in for you. Tap below and press send in WhatsApp, so they reach our team. Or call us on <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.</p>
+    <a class="btn btn-light enquiry-whatsapp" href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-whatsapp><Icon name="whatsapp" size={24} />Send these details on WhatsApp</a>
+  </div>
+</form>
+<script src="../scripts/enquiry.ts"></script>

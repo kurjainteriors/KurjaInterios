@@ -1,0 +1,22 @@
+---
+import studio from '../assets/about/team-at-studio.webp';
+import Photo from '../components/Photo.astro';
+import { promises, team } from '../data/content';
+import Base from '../layouts/Base.astro';
+import Closer from '../sections/Closer.astro';
+import CraneStory from '../sections/CraneStory.astro';
+---
+<Base page={{ type: 'AboutPage', crumb: 'About' }} image="/og-about.jpg" imageAlt="The people behind Kurja Interior Space" title="About Kurja | Interior Design Team in Bangalore" description="Meet the Bangalore interior design team behind Kurja Interior Space, and read about the crane the studio is named after." closing="about">
+  <section class="page-head wrap about-intro">
+    <div>
+      <h1 class="display size-1" data-enter>The people behind <em>Kurja</em>.</h1>
+      <p class="text" data-enter>A beautiful room is only half the work. It should also suit the way you live: where you have your morning chai, who comes to stay, how much needs to be put away.</p>
+      <p class="text">So our designers begin with you. They listen first, then plan every detail, until the space feels like your own.</p>
+    </div>
+    <div><div class="arch-frame" data-enter><div class="arch about-arch"><Photo src={studio} alt="Two of the Kurja team at the studio" focus="66" sizes="(min-width: 900px) 580px, 170vw" priority phone="about" /></div></div><p class="about-caption">At our studio in Bengaluru. Our projects go further, across India.</p></div>
+  </section>
+  <CraneStory />
+  <section class="section wrap two-col"><h2 class="display size-2" data-reveal>What you can <em>expect</em>.</h2><ul class="promises">{promises.map(({ title, text }) => <li data-reveal><span class="promise-title">{title}</span><span class="card-meta">{text}</span></li>)}</ul></section>
+  <Closer />
+  <section class="section wrap two-col"><h2 class="display size-2" data-reveal>Meet the <em>team</em>.</h2><div class="team">{team.map(({ name, role, initials }) => <div class="team-member" data-reveal><span class="team-initials" aria-hidden="true">{initials}</span><span><span class="card-title">{name}</span><span class="card-meta">{role}</span></span></div>)}</div></section>
+</Base>

@@ -1,0 +1,49 @@
+---
+/** A responsive WebP photo. `focus` is the horizontal focal point (percent) when the photo is cropped. */
+import { getImage } from 'astro:assets';
+import type { HTMLAttributes } from 'astro/types';
+import { type PhonePhoto, phoneSrcset } from '../data/phone-photos';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' | 'height'> {
+  src: ImageMetadata;
+  alt: string;
+  sizes: string;
+  focus?: string | undefined;
+  priority?: boolean;
+  /** A lighter crop for phones, from data/phone-photos.ts */
+  phone?: PhonePhoto | undefined;
+}
+const { src, alt, sizes, focus = '50', priority = false, phone, class: className = 'cover', ...rest } = Astro.props;
+const widths = [360, 540, 800, 1080].filter((w) => w < src.width);
+const image = await getImage({ src, format: 'webp', quality: 80, widths: [...widths, Math.min(src.width, 1080)], sizes });
+const forPhones = phone && (await phoneSrcset(phone));
+---
+{forPhones ? (
+  <picture class="photo"><source media="(max-width: 430px)" type="image/avif" srcset={forPhones} sizes="calc(100vw - 40px)" /><img
+    class:list={[className, focus !== '50' && `focus-${focus}`]}
+    src={image.src}
+    srcset={image.srcSet.attribute}
+    sizes={sizes}
+    width={src.width}
+    height={src.height}
+    alt={alt}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+    {...rest}
+  /></picture>
+) : (
+  <img
+    class:list={[className, focus !== '50' && `focus-${focus}`]}
+    src={image.src}
+    srcset={image.srcSet.attribute}
+    sizes={sizes}
+    width={src.width}
+    height={src.height}
+    alt={alt}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+    {...rest}
+  />
+)}

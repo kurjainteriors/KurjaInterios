@@ -1,0 +1,19 @@
+---
+/** Turnkey: a phone full of numbers becomes one. */
+import crane from '../../assets/brand/crane-mark.webp';
+import { site } from '../../data/site';
+import Icon from '../Icon.astro';
+const people = [['Carpenter', 'Coming tomorrow, pakka'], ['Electrician', 'Which switch board, sir?'], ['Plumber', 'Missed call'], ['Painter', 'Need one more coat'], ['Tile shop', 'Your shade is out of stock'], ['False ceiling', 'Waiting for the electrician'], ['Stone and marble', 'Truck is stuck at Silk Board'], ['Hardware store', 'Bill is ready']];
+---
+<section class="wrap hand" data-hand>
+  <div class="hand-text">
+    <h2 class="display size-2" data-reveal>All the calls you will <em>not</em> have to make.</h2>
+    <p class="text">A home needs eight or more kinds of workers and suppliers, each waiting for the other. With turnkey, they all wait for us.</p>
+    <button class="btn btn-primary" type="button" aria-pressed="false" data-hand-go><span>Hand them all to Kurja</span></button>
+  </div>
+  <div class="hand-phone">
+    <p class="hand-bar" aria-hidden="true"><span data-hand-title>Today, 8 chats</span></p>
+    <ul class="hand-list" data-hand-list>{people.map(([who, says], i) => <li><span class="hand-dot" aria-hidden="true">{who![0]}</span><span><b>{who}</b><small>{says}</small></span><i aria-hidden="true">{(i * 7) % 5 + 1}</i></li>)}</ul>
+    <div class="hand-one" data-hand-one aria-live="polite" hidden><span class="hand-crane"><img src={crane.src} width={crane.width} height={crane.height} alt="" /></span><b>Kurja</b><p>One team, one plan, one number.</p><a class="btn btn-light" href={site.whatsapp} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" size={22} />Say namaste</a></div>
+  </div>
+</section>

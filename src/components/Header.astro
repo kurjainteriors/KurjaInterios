@@ -1,0 +1,31 @@
+---
+import { nav, pagePath, site } from '../data/site';
+import BookButton from './BookButton.astro';
+import Dock from './Dock.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import NavIcon from './NavIcon.astro';
+const path = pagePath(Astro.url);
+const current = (href: string) => (path === href || (href !== '/' && path.startsWith(`${href}/`)) ? 'page' : undefined);
+---
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="header" data-header>
+  <div class="header-inner">
+    <a class="logo-link" href="/" aria-label={`${site.name}, home`}><Logo /></a>
+    <nav class="nav" aria-label="Main" data-nav-bar>
+      {nav.map(({ label, href }) => <a class="nav-link" href={href} aria-current={current(href)}><NavIcon name={label} size={22} />{label}<i aria-hidden="true"></i></a>)}
+      <span class="nav-glow" aria-hidden="true" data-nav-glow></span>
+    </nav>
+    <div class="header-actions">
+      <a class="link header-whatsapp" href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><Icon name="whatsapp" size={24} />WhatsApp</a>
+      <BookButton class="btn btn-primary header-book" />
+      <div class="header-quick" data-header-quick>
+        <a class="header-free" href="/contact#booking" aria-label="Free consultation, book now" data-book data-astro-prefetch="false">Free consultation</a>
+        <a class="header-call" href={`tel:${site.phone}`} aria-label="Call Kurja"><Icon name="phone" size={24} /></a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+<Dock current={current} />
+<script src="../scripts/nav.ts"></script>

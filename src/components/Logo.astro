@@ -1,0 +1,10 @@
+---
+import { getImage } from 'astro:assets';
+import logo from '../assets/brand/kurja-logo.webp';
+interface Props { light?: boolean; alt?: string }
+const { light = false, alt = '' } = Astro.props;
+const one = await getImage({ src: logo, width: 120, format: 'webp' });
+const two = await getImage({ src: logo, width: 240, format: 'webp' });
+const three = await getImage({ src: logo, width: 360, format: 'webp' });
+---
+<img class:list={['logo', light && 'logo-light']} src={two.src} srcset={`${one.src} 1x, ${two.src} 2x, ${three.src} 3x`} width="107" height="44" alt={alt} />

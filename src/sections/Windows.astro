@@ -1,0 +1,48 @@
+---
+/**
+ * A row of arched windows, one for each project. On large screens they open as the pointer passes.
+ * On phones the same row becomes a swipeable line of arches. Each is a normal link.
+ */
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { windows } from '../data/content';
+import { type Project, getCover, getFacts, photo } from '../data/projects';
+import { SAMPLE, getSamples } from '../data/samples';
+interface Props { projects: Project[] }
+const { projects } = Astro.props;
+
+const listed = windows.order.flatMap(({ id, photo: file }) => {
+  const project = projects.find((p) => p.id === id);
+  return project ? [{ project, src: file ? photo(`${id}/${file}`) : getCover(project).src }] : [];
+});
+const others = projects.filter((p) => !windows.order.some(({ id }) => id === p.id)).map((project) => ({ project, src: getCover(project).src }));
+const items = await Promise.all(
+  [...listed, ...others].slice(0, windows.max).map(async ({ project, src }) => {
+    const facts = getFacts(project);
+    return { project, src, meta: [project.data.name, ...(facts ? [facts.locality, facts.area] : [])].join(' · '), samples: (await getSamples(project)).map((s) => s.url) };
+  }),
+);
+const start = Math.max(0, items.findIndex(({ project }) => project.id === windows.opens));
+const first = items[start]!;
+---
+<section class="windows" aria-label="A look inside" data-windows>
+  <div class="windows-stage">
+    <div class="windows-row" data-windows-row>
+      {items.map(({ project, src, meta, samples }, i) => <a class:list={['window', i === start && 'is-on', Math.abs(i - start) === 1 && 'is-near', Math.abs(i - start) === 2 && 'is-next']} href={`/portfolio/${project.id}`} aria-label={`${project.data.headline}, ${project.data.name}`} data-astro-prefetch="false" data-window={project.data.headline} data-meta={meta} data-samples={samples.join(' ')}><span class="window-pane"><Photo class="window-photo" src={src} alt="" sizes="(min-width: 900px) 760px, (min-width: 600px) 520px, 480px" priority={i === start} draggable="false" /></span></a>)}
+    </div>
+    <span class="samples samples-tilted windows-samples windows-samples-over" aria-hidden="true" data-windows-samples>{first.samples.map((url) => <img class="sample" src={url} alt="" width={SAMPLE.width} height={SAMPLE.height} decoding="async" />)}</span>
+  </div>
+  <div class="windows-foot wrap">
+    <div class="windows-text" aria-live="polite"><p class="card-title title-large" data-windows-title>{first.project.data.headline}</p><p class="card-meta" data-windows-meta>{first.meta}</p></div>
+    <div class="windows-side">
+      <span class="samples windows-samples windows-samples-beside" aria-hidden="true" data-windows-samples>{first.samples.map((url) => <img class="sample" src={url} alt="" width={SAMPLE.width} height={SAMPLE.height} decoding="async" />)}</span>
+      <a class="btn btn-outline windows-enter" href={`/portfolio/${first.project.id}`} data-windows-enter>Step inside <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div class="controls windows-controls wrap">
+    <button class="round-btn" type="button" aria-label="Previous project" data-windows-prev><Icon name="left" /></button>
+    <div class="rail"><span data-windows-rail></span></div>
+    <button class="round-btn" type="button" aria-label="Next project" data-windows-next><Icon name="right" /></button>
+  </div>
+</section>
+<script src="../scripts/windows.ts"></script>

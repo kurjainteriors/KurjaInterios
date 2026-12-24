@@ -1,0 +1,8 @@
+---
+import EnquiryForm from './EnquiryForm.astro';
+import Icon from './Icon.astro';
+---
+<dialog class="booking booking-sheet" aria-labelledby="booking-title" data-booking-dialog>
+  <div class="booking-head"><p id="booking-title">Book a free consultation</p><button class="icon-btn" type="button" aria-label="Close" data-close><Icon name="close" /></button></div>
+  <EnquiryForm />
+</dialog>

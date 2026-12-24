@@ -1,0 +1,34 @@
+/* Material samples, used on the portfolio, project and services pages */
+.samples {
+  display: flex;
+  pointer-events: none;
+}
+.sample {
+  display: block;
+  flex: none;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 7px;
+  background: var(--paper-2);
+  box-shadow: 0 0 0 3px #fffdf4, 0 8px 18px -6px rgb(26 36 24 / .5);
+  transition: transform .5s var(--ease);
+}
+.samples-tilted .sample:nth-child(1) { transform: rotate(-5deg); }
+.samples-tilted .sample:nth-child(2) { transform: translateY(7px) rotate(3deg); }
+.samples-tilted .sample:nth-child(3) { transform: translateY(-3px) rotate(-2deg); }
+.samples-tilted .sample:nth-child(4) { transform: translateY(5px) rotate(5deg); }
+
+
+@media (max-width: 899.98px) {
+  .samples-large { right: 18px; bottom: -26px; gap: 7px; }
+  .samples-large .sample { width: 52px; }
+}
+@media (min-width: 600px) and (max-width: 899.98px) {
+  .samples-large .sample { width: 72px; }
+  .samples-large { bottom: -34px; }
+}
+@media (min-width: 900px) {
+  .samples-large { right: 28px; bottom: -40px; gap: 10px; }
+  .samples-large .sample { width: 84px; }
+}

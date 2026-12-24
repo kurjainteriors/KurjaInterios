@@ -1,0 +1,40 @@
+---
+/** Line icons for the enquiry answers. `pathLength` lets each line draw itself in. */
+interface Props { group: 'kind' | 'home' | 'kitchen' | 'office' | 'stage'; name: string }
+const icons: Record<Props['group'], Record<string, string[]>> = {
+  kind: {
+    home: ['M5 16 17 6l12 10', 'M8 13.5V28h18V13.5', 'M14 28v-8h6v8'],
+    room: ['M8 15v-4a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v4', 'M4 18.5a2.5 2.5 0 0 1 5 0V21h16v-2.5a2.5 2.5 0 0 1 5 0V25H4z', 'M8 25v3M26 25v3'],
+    kitchen: ['M5 6h24v22H5z', 'M5 14.5h24', 'M17 6v22', 'M13.5 10v1.5M20.5 10v1.5M13.5 19v3M20.5 19v3'],
+    office: ['M6 28V8l13-4v24', 'M19 12h9v16', 'M3.5 28h27', 'M10 12h4.5M10 17h4.5M10 22h4.5M23.5 17v1M23.5 22v1'],
+  },
+  home: {
+    small: ['M6 8h22v18H6z', 'M17 8v7M17 20v6'],
+    three: ['M6 8h22v18H6z', 'M17 8v7M17 20v6', 'M17 17h11'],
+    large: ['M6 8h22v18H6z', 'M17 8v7M17 20v6', 'M17 17h11', 'M6 17h7'],
+    villa: ['M4 15 13 7l9 8', 'M6.5 13V28h13V13', 'M11 28v-7h4v7', 'M26 28v-8', 'M26 20c-4-1-4-8 0-9 4 1 4 8 0 9z'],
+  },
+  kitchen: {
+    kitchen: ['M4 18h26v10H4z', 'M12.5 18v10M21.5 18v10', 'M17 4v4M12 12a5 4 0 0 1 10 0z', 'M7 18v-3h5v3'],
+    wardrobes: ['M7 5h20v22H7z', 'M17 5v22', 'M14 15v3M20 15v3', 'M9 27v2M25 27v2'],
+    both: ['M4 17h13v11H4z', 'M10.5 17v11', 'M20 6h10v22H20z', 'M25 6v22', 'M7 12h7M10.5 12V8'],
+    storage: ['M6 5h22v24H6z', 'M6 13h22M6 21h22', 'M10 13V8h3v5M20 21v-4h4v4M11 29v-4h6v4'],
+  },
+  office: {
+    office: ['M4 20h26', 'M7 20v8M27 20v8', 'M11 7h12v9H11z', 'M17 16v4'],
+    shop: ['M6 15v13h22V15', 'M4 12 7 6h20l3 6a3.2 3.2 0 0 1-6.5 0 3.2 3.2 0 0 1-6.5 0 3.2 3.2 0 0 1-6.5 0A3.2 3.2 0 0 1 4 12z', 'M13 28v-8h8v8'],
+    clinic: ['M6 9h22v19H6z', 'M17 13.5v10M12 18.5h10', 'M12 9V6h10v3'],
+    cafe: ['M7 13h16v7a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z', 'M23 15h2.5a3 3 0 0 1 0 7H23', 'M12 9c-1.5-2 1.5-3 0-5M18 9c-1.5-2 1.5-3 0-5'],
+  },
+  stage: {
+    ready: ['M16 22.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z', 'M14.4 18.6 28 6', 'M23 10.6l4 4.2', 'M18.8 14.5l2.7 2.8'],
+    soon: ['M6 8h22v20H6z', 'M6 14h22', 'M12 5v5M22 5v5', 'M13 21l3 3 5.5-5.5'],
+    living: ['M5 16 17 6l12 10', 'M8 13.5V28h18V13.5', 'M17 24.5c-6-4-4-8-1.5-7.5.8.2 1.5 1.2 1.5 1.2s.7-1 1.5-1.2c2.5-.5 4.5 3.5-1.5 7.5z'],
+    looking: ['M23 15a8 8 0 1 1-16 0 8 8 0 0 1 16 0z', 'M21 21l8 8', 'M11.5 16l3.5-3 3.5 3M12.5 15.3V18.5h5v-3.2'],
+  },
+};
+const { group, name } = Astro.props;
+const lines = icons[group][name];
+if (!lines) throw new Error(`No icon for ${group}/${name}`);
+---
+<svg class="choice-icon" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{lines.map((d) => <path pathLength="1" d={d} />)}</svg>

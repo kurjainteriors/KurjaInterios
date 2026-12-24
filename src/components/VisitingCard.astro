@@ -1,0 +1,15 @@
+---
+/** Kurja's visiting card. It tilts under the pointer, turns over, and saves to the phone's contacts. */
+import { site } from '../data/site';
+import Logo from './Logo.astro';
+---
+<div class="card-side">
+  <button class="visiting-card" type="button" aria-label="Turn the visiting card over" aria-pressed="false" data-card>
+    <span class="card-inner" aria-hidden="true">
+      <span class="card-front"><Logo /><span class="card-tag">Bengaluru, and across India</span></span>
+      <span class="card-back"><span class="card-sun" aria-hidden="true"></span><span class="card-name">{site.name}</span><span class="card-line">{site.phoneDisplay}</span><span class="card-line">{site.email}</span><span class="card-line">{site.address}</span></span>
+    </span>
+  </button>
+  <div class="card-actions"><button class="link" type="button" data-card-turn>Turn it over</button><a class="btn btn-outline" href="/kurja-interior-space.vcf" download="Kurja Interior Space.vcf" data-card-save data-astro-prefetch="false">Save to contacts</a></div>
+</div>
+<script src="../scripts/card.ts"></script>

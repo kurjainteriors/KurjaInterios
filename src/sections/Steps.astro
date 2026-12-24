@@ -1,0 +1,11 @@
+---
+import { steps } from '../data/content';
+---
+<section class="section wrap">
+  <h2 class="display size-2" data-reveal>From first call to <em>finished space</em>.</h2>
+  <div class="steps">
+    <div class="steps-line" data-steps-line aria-hidden="true"><span></span></div>
+    {steps.map(({ title, text }, i) => <div class="step" data-reveal><div class="step-number" aria-hidden="true">{i + 1}</div><div class="step-body"><h3 class="display size-3">{title}</h3><p class="text">{text}</p></div></div>)}
+  </div>
+</section>
+<script src="../scripts/steps.ts"></script>

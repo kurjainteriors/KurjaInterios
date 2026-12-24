@@ -1,0 +1,31 @@
+name: "The Mint House"
+type: home
+order: 3
+headline: "A mint kitchen, a calm living room"
+summary: "Panelled walls and pale sofas in the living room, a mint kitchen with patterned tiles, and a desk with room for three."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 1720
+  location: "Rajajinagar, Bengaluru"
+  kind: "3 BHK apartment"
+  year: 2024
+rooms: "Living, kitchen, home office"
+look: "Mint, grey and patterned tile"
+# The first photo is the cover.
+photos:
+  - src: ./kitchen.webp
+    caption: "Kitchen"
+  - src: ./living-room.webp
+    caption: "Living room"
+  - src: ./home-office.webp
+    caption: "Home office"
+  - src: ./living-room-and-tv-wall.webp
+    caption: "Living room and TV wall"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "kitchen.webp", x: 30, y: 84, width: 10.2, name: "Mint cabinets" }
+  - { photo: "kitchen.webp", x: 35, y: 56, width: 8.3, name: "Patterned tiles" }
+  - { photo: "living-room.webp", x: 79, y: 73, width: 8.3, name: "Teal armchair" }
+  - { photo: "living-room.webp", x: 25, y: 45, width: 13.0, name: "Panelled wall" }

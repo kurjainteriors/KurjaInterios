@@ -1,0 +1,17 @@
+---
+/** The way into each service's own page: a row of arches on large screens, a list on phones. */
+import House from '../components/House.astro';
+import Photo from '../components/Photo.astro';
+import { photo } from '../data/projects';
+import { servicePages } from '../data/service-pages';
+---
+<section class="wrap service deeper" aria-labelledby="deeper-title">
+  <h2 class="display size-2" id="deeper-title" data-reveal>Go a little <em>deeper</em>.</h2>
+  <ul class="deeper-row">{servicePages.map(({ slug, name, card, arch }) => (
+    <li><a href={`/services/${slug}`}>
+      <span class="deeper-arch">{arch ? <Photo src={photo(arch.photo)} alt="" focus={arch.focus} sizes="(min-width: 900px) 420px, 200px" /> : <House home="three" finish="premium" />}</span>
+      <span class="deeper-text"><b>{name}</b><span>{card}</span></span>
+      <i aria-hidden="true">→</i>
+    </a></li>
+  ))}</ul>
+</section>

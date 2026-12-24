@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "kurja-website",
+  "main": "./src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    // Only booking enquiries run code. Pages and photos are plain files, which are free and unlimited.
+    "run_worker_first": ["/api/*"]
+  },
+  // At most 5 enquiries a minute from one address
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "4201", "simple": { "limit": 5, "period": 60 } }],
+  "observability": { "enabled": true }
+
+  // Enquiries are emailed through EmailJS. Its four values are secrets, never written here: see "Turn on email" in README.md.
+
+  // When the domain is on Cloudflare, connect it with:
+  // "routes": [{ "pattern": "www.kurjainteriors.in", "custom_domain": true }]
+}

@@ -1,0 +1,12 @@
+---
+import Carousel from '../components/Carousel.astro';
+import { quotes } from '../data/content';
+---
+<section class="quotes wrap on-dark">
+  <h2 class="display size-2" data-reveal>In our clients' <em>words</em>.</h2>
+  <div class="quotes-track">
+    <Carousel label="Testimonials" focusable>
+      {quotes.map(({ text, name, role }) => <figure class="quote-card"><blockquote>{text}</blockquote><figcaption>{name}<span>{role}</span></figcaption></figure>)}
+    </Carousel>
+  </div>
+</section>

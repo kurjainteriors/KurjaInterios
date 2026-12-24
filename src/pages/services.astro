@@ -1,0 +1,23 @@
+---
+import ServiceShowcase from '../components/ServiceShowcase.astro';
+import { homes, kitchens, workplaces } from '../data/content';
+import { serviceNodes } from '../data/schema';
+import Base from '../layouts/Base.astro';
+import Construction from '../sections/Construction.astro';
+import Deeper from '../sections/Deeper.astro';
+import Daylight from '../sections/Daylight.astro';
+import Planner from '../sections/Planner.astro';
+import Turnkey from '../sections/Turnkey.astro';
+import '../styles/services.css';
+---
+<Base page={{ crumb: 'Services' }} schema={serviceNodes} image="/og-services.jpg" imageAlt="Interiors for homes and workplaces in Bengaluru, by Kurja Interior Space" title="Turnkey Interiors & Modular Kitchens in Bangalore | Kurja" description="Home and office interiors, modular kitchens, turnkey projects and house construction in Bangalore and across India. The first consultation is free." closing="services">
+  <section class="page-head services-head wrap"><h1 class="display size-1" data-enter>One room, or the <em>whole home</em>.</h1><p class="text" data-enter>Choose the rooms you have in mind. We will plan the rest together.</p></section>
+  <Planner />
+  <ServiceShowcase service={homes} />
+  <ServiceShowcase service={workplaces} />
+  <Daylight />
+  <ServiceShowcase service={kitchens} />
+  <Turnkey />
+  <Construction />
+  <Deeper />
+</Base>

@@ -1,0 +1,27 @@
+---
+import Photo from '../components/Photo.astro';
+import { photo } from '../data/projects';
+const door = photo('arch-house/entrance');
+const inside = photo('arch-house/living-room');
+const sizes = '(min-width: 900px) 800px, 160vw';
+---
+<section class="section wrap split">
+  <div class="split-text">
+    <h2 class="display size-2" data-reveal>Go on, open the <em>door</em>.</h2>
+    <p class="text">An arched wooden door, edged in gold. See what waits inside the Arch House.</p>
+    <a class="link" href="/portfolio/arch-house">Walk through the whole home</a>
+  </div>
+  <div class="door" data-door>
+    <div class="door-scene">
+      <Photo src={door} alt="The arched front door of the Arch House" sizes={sizes} />
+      <div class="door-opening">
+        <Photo src={inside} alt="" focus="38" sizes="400px" />
+        <div class="door-leaf door-leaf-left"><Photo class="" src={door} alt="" sizes={sizes} /></div>
+        <div class="door-leaf door-leaf-right"><Photo class="" src={door} alt="" sizes={sizes} /></div>
+      </div>
+    </div>
+    <div class="door-inside" aria-hidden="true"><Photo src={inside} alt="The living room inside the Arch House" focus="34" sizes={sizes} /></div>
+    <button class="door-btn" type="button" aria-expanded="false"><span>Open the door</span></button>
+  </div>
+</section>
+<script src="../scripts/door.ts"></script>

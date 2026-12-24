@@ -1,0 +1,38 @@
+---
+/** One service, told with large photos and material samples. */
+import type { Service } from '../data/content';
+import { getProjects, photo } from '../data/projects';
+import { pickSamples } from '../data/samples';
+import BookButton from './BookButton.astro';
+import Photo from './Photo.astro';
+import Samples from './Samples.astro';
+interface Props { service: Service }
+const { page, title, text, includes, action, kind, layout, photo: main, others, samples: picks } = Astro.props.service;
+const samples = await pickSamples(await getProjects(), picks);
+const linkText = { 'home-interiors': 'More about home interiors', 'office-interiors': 'More about office interiors', 'modular-kitchens': 'More about kitchens' }[page] ?? 'Read more';
+const [first, second] = others;
+---
+<section class="wrap service">
+  {layout === 'spread' && first && second ? (
+    <div class="service-spread">
+      <div class="service-photo service-arch service-left" data-reveal><Photo src={photo(first.photo)} alt={first.alt} sizes="(min-width: 900px) 310px, 50vw" focus={first.focus} /></div>
+      <div class="service-frame service-main"><div class="service-photo" data-reveal="photo"><Photo src={photo(main.photo)} alt={main.alt} sizes="(min-width: 900px) 630px, 100vw" focus={main.focus} /></div><Samples samples={samples} class="samples-large" /></div>
+      <div class="service-photo service-right" data-reveal><Photo src={photo(second.photo)} alt={second.alt} sizes="(min-width: 900px) 310px, 50vw" focus={second.focus} /></div>
+      <div class="service-words">
+        <div><h2 class="display size-2">{title}</h2><ul class="tags">{includes.map((item) => <li class="tag">{item}</li>)}</ul></div>
+        <div><p class="text">{text}</p><BookButton class="btn btn-outline" kind={kind}>{action}</BookButton><a class="link service-link" href={`/services/${page}`}>{linkText}</a></div>
+      </div>
+    </div>
+  ) : (
+    <div class:list={['service-feature', layout === 'feature-flip' && 'service-flip']}>
+      <div class="service-frame"><div class="service-photo" data-reveal="photo"><Photo src={photo(main.photo)} alt={main.alt} sizes="(min-width: 900px) 62vw, 100vw" focus={main.focus} /></div><Samples samples={samples} class="samples-large" /></div>
+      <div class="service-text">
+        {first && <div class="service-photo service-arch service-second" data-reveal><Photo src={photo(first.photo)} alt={first.alt} sizes="340px" focus={first.focus} /></div>}
+        <h2 class="display size-2">{title}</h2>
+        <p class="text">{text}</p>
+        <ul class="tags">{includes.map((item) => <li class="tag">{item}</li>)}</ul>
+        <BookButton class="btn btn-outline" kind={kind}>{action}</BookButton><a class="link service-link" href={`/services/${page}`}>{linkText}</a>
+      </div>
+    </div>
+  )}
+</section>

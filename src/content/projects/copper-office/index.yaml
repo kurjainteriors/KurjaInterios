@@ -1,0 +1,29 @@
+name: "The Copper Office"
+type: workplace
+order: 15
+headline: "A warm welcome in wood"
+summary: "Slatted wood behind the front desk, an orange sofa in the lounge, and a bright cafeteria under copper lamps."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 6800
+  location: "Electronic City, Bengaluru"
+  kind: "Office"
+  year: 2023
+rooms: "Reception, lounge, cafeteria"
+look: "Slatted wood, orange and copper"
+# The first photo is the cover.
+photos:
+  - src: ./reception.webp
+    caption: "Reception"
+  - src: ./lounge.webp
+    caption: "Lounge"
+  - src: ./cafeteria.webp
+    caption: "Cafeteria"
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "reception.webp", x: 28, y: 42, width: 12.0, name: "Slatted wood" }
+  - { photo: "lounge.webp", x: 64, y: 80, width: 11.1, name: "Tan leather" }
+  - { photo: "lounge.webp", x: 58, y: 38, width: 11.1, name: "Patterned wall" }
+  - { photo: "cafeteria.webp", x: 23, y: 23, width: 8.3, name: "Copper lamps" }

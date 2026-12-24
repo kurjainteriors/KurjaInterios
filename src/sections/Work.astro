@@ -1,0 +1,12 @@
+---
+import Carousel from '../components/Carousel.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { featured } from '../data/content';
+import { getProjects } from '../data/projects';
+const projects = await getProjects();
+const chosen = featured.map((id) => projects.find((p) => p.id === id)).filter((p) => p !== undefined);
+---
+<section class="section wrap">
+  <div class="section-head"><h2 class="display size-2" data-reveal>Come, step <em>inside</em>.</h2><a class="link" href="/portfolio">See all projects</a></div>
+  <Carousel label="Projects">{chosen.map((project) => <ProjectCard project={project} sizes="(min-width: 900px) 410px, 82vw" />)}</Carousel>
+</section>

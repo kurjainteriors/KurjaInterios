@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -8 280 248">
+  <path d="M52 100V62M228 100V62M46 62H234M60 62v-7M84 62v-7M108 62v-7M132 62v-7M156 62v-7M180 62v-7M204 62v-7M222 62v-7" class="beam"/>
+  <g transform="translate(74 100) scale(1)">
+  <path d="M-6 -11H6L4 0H-4z" class="trim"/>
+  <path d="M0 -11C-2 -20 -9 -24 -13 -25C-12 -17 -7 -12 0 -11C2 -22 0 -30 -3 -36C5 -31 6 -20 0 -11C3 -18 9 -21 14 -21C12 -14 7 -11 0 -11z" class="leaf"/>
+  </g>
+  <g transform="translate(96 100) scale(0.7)">
+  <path d="M-6 -11H6L4 0H-4z" class="trim"/>
+  <path d="M0 -11C-2 -20 -9 -24 -13 -25C-12 -17 -7 -12 0 -11C2 -22 0 -30 -3 -36C5 -31 6 -20 0 -11C3 -18 9 -21 14 -21C12 -14 7 -11 0 -11z" class="leaf"/>
+  </g>
+  <g transform="translate(206 100) scale(1.05)">
+  <path d="M-6 -11H6L4 0H-4z" class="trim"/>
+  <path d="M0 -11C-2 -20 -9 -24 -13 -25C-12 -17 -7 -12 0 -11C2 -22 0 -30 -3 -36C5 -31 6 -20 0 -11C3 -18 9 -21 14 -21C12 -14 7 -11 0 -11z" class="leaf"/>
+  </g>
+  <path d="M140 100V84h22v16" class="wall-dim"/>
+  <g class="steam">
+  <path d="M147 80c-5-6 5-9 0-16M155 80c-5-6 5-9 0-16" class="line"/>
+  </g>
+  <rect x="34" y="104" width="212" height="136" class="wall"/>
+  <rect x="26" y="99" width="228" height="8" class="trim"/>
+  <rect x="206" y="107" width="40" height="133" class="shade"/>
+  <rect x="34" y="107" width="212" height="6" class="shade"/>
+  <rect x="52" y="126" width="126" height="76" class="glass"/>
+  <path d="M72.16 202L115 126h25.2L97.36 202z" class="shine"/>
+  <g class="light wait-1">
+  <rect x="52" y="126" width="126" height="76" class="warm"/>
+  <path d="M52 202v-22h126v22z" class="inside"/>
+  <path d="M52 180h126M83 180v22M115 180v22M146 180v22" class="inside-line"/>
+  <path d="M76 126v12" class="inside-line"/>
+  <path d="M69 145a7 7 0 0 1 14 0z" class="bulb"/>
+  <path d="M100 126v12" class="inside-line"/>
+  <path d="M93 145a7 7 0 0 1 14 0z" class="bulb"/>
+  <path d="M124 126v12" class="inside-line"/>
+  <path d="M117 145a7 7 0 0 1 14 0z" class="bulb"/>
+  <path d="M140 142h32M140 158h32" class="inside-line"/>
+  <path d="M144 142v-8h5v8zM152 142v-6h6v6zM162 142v-9h5v9zM143 158v-7h7v7zM155 158v-9h4v9zM163 158v-6h7v6z" class="inside"/>
+  <path d="M90 180v-8h14v8zM104 177h6M124 180q0-9 8-9t8 9z" class="inside"/>
+  </g>
+  <rect x="52" y="126" width="126" height="76" class="line"/>
+  <rect x="49" y="202" width="132" height="3" class="trim"/>
+  <path d="M115 126v76" class="line"/>
+  <path d="M44 122L48 112H182L186 122z" class="roof"/>
+  <path d="M200 240V185a15 15 0 0 1 30 0V240z" class="glass"/>
+  <path d="M200 240V185a15 15 0 0 1 30 0V240z" class="warm light wait-1"/>
+  <g class="door">
+  <path d="M200 240V185a15 15 0 0 1 30 0V240z" class="door-leaf"/>
+  <circle cx="225" cy="212" r="1.5" class="bulb"/>
+  </g>
+  <path d="M200 240V185a15 15 0 0 1 30 0V240z" class="line"/>
+  <rect x="194" y="236" width="42" height="4" class="trim"/>
+  <rect x="207" y="140" width="16" height="16" class="glass"/>
+  <g class="light always wait-3">
+  <rect x="207" y="140" width="16" height="16" class="warm"/>
+  </g>
+  <rect x="207" y="140" width="16" height="16" class="line"/>
+  <g transform="translate(188 240) scale(0.85)">
+  <path d="M-6 -11H6L4 0H-4z" class="trim"/>
+  <path d="M0 -11C-2 -20 -9 -24 -13 -25C-12 -17 -7 -12 0 -11C2 -22 0 -30 -3 -36C5 -31 6 -20 0 -11C3 -18 9 -21 14 -21C12 -14 7 -11 0 -11z" class="leaf"/>
+  </g>
+  <g transform="translate(46 240) scale(1)">
+  <path d="M-6 -11H6L4 0H-4z" class="trim"/>
+  <path d="M0 -11C-2 -20 -9 -24 -13 -25C-12 -17 -7 -12 0 -11C2 -22 0 -30 -3 -36C5 -31 6 -20 0 -11C3 -18 9 -21 14 -21C12 -14 7 -11 0 -11z" class="leaf"/>
+  </g>
+  <g transform="translate(62 240) scale(0.7)">
+  <path d="M-6 -11H6L4 0H-4z" class="trim"/>
+  <path d="M0 -11C-2 -20 -9 -24 -13 -25C-12 -17 -7 -12 0 -11C2 -22 0 -30 -3 -36C5 -31 6 -20 0 -11C3 -18 9 -21 14 -21C12 -14 7 -11 0 -11z" class="leaf"/>
+  </g>
+</svg>

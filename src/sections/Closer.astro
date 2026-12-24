@@ -1,0 +1,22 @@
+---
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import { details } from '../data/content';
+import { photo } from '../data/projects';
+---
+<section class="section wrap split closer" data-closer>
+  <div class="closer-stage"><div class="closer-scene" data-closer-scene>
+    <Photo src={photo('jhoola-house/living-room-with-swing')} alt="Living room at The Jhoola House, with a wooden jhoola beside a pale sofa" sizes="(min-width: 900px) 1080px, 190vw" />
+    {details.map(({ name, text, x, y }, i) => <button class={`hotspot hotspot-${i + 1}`} type="button" aria-label={name} aria-pressed="false" data-hotspot data-text={text} data-x={x} data-y={y}><span></span></button>)}
+  </div></div>
+  <div class="split-text">
+    <h2 class="display size-2" data-reveal>Come a little <em>closer</em>.</h2>
+    <div class="closer-text" aria-live="polite"><p class="display size-3" data-closer-name>Tap any dot</p><p class="text" data-closer-line>Good rooms are made of small decisions. Here are five from the Jhoola House living room.</p></div>
+    <div class="controls">
+      <button class="round-btn" type="button" aria-label="Previous detail" data-closer-prev><Icon name="left" /></button>
+      <button class="round-btn" type="button" aria-label="Next detail" data-closer-next><Icon name="right" /></button>
+      <button class="link" type="button" data-closer-reset hidden>Whole room</button>
+    </div>
+  </div>
+</section>
+<script src="../scripts/closer.ts"></script>

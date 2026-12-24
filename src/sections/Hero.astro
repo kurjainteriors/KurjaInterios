@@ -1,0 +1,26 @@
+---
+import BookButton from '../components/BookButton.astro';
+import Photo from '../components/Photo.astro';
+import { hero, proof } from '../data/content';
+import { photo } from '../data/projects';
+---
+<section class="hero wrap" data-hero>
+  <div>
+    <h1 class="display size-1" data-enter>Come home to something <em>beautiful</em>.</h1>
+    <p class="text lead" data-enter>Homes and workplaces in Bengaluru and across India, designed around the people in them.</p>
+    <div class="hero-actions" data-enter><BookButton /><a class="link" href="/portfolio">See our work</a></div>
+    <ul class="proof" data-enter>
+      {proof.map(({ count, label }) => <li><b><span data-count={count}>{count}</span>+</b>{label}</li>)}
+    </ul>
+  </div>
+  <div class="arch-frame" data-enter>
+    <div class="arch hero-arch">
+      {hero.map((slide, i) => <div class:list={['hero-slide', i === 0 && 'is-on']} data-hero-slide={slide.caption} aria-hidden={i === 0 ? 'false' : 'true'}><Photo src={photo(slide.photo)} alt={slide.caption} focus={slide.focus} sizes="(min-width: 900px) 570px, 100vw" fetchpriority={i === 0 ? undefined : 'low'} priority={i === 0} phone={i === 0 ? 'home' : undefined} /></div>)}
+      <div class="hero-caption">
+        <p data-hero-caption>{hero[0].caption}</p>
+        <div class="hero-dashes">{hero.map((slide, i) => <button class:list={['hero-dash', i === 0 && 'is-on']} type="button" aria-label={`Show ${slide.caption}`} aria-pressed={i === 0 ? 'true' : 'false'} data-hero-dash><span></span></button>)}</div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../scripts/hero.ts"></script>

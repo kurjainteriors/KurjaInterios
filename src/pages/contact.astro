@@ -1,0 +1,45 @@
+---
+import '../styles/contact.css';
+import Estimator from '../components/Estimator.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import VisitingCard from '../components/VisitingCard.astro';
+import { confirmed as ratesConfirmed } from '../data/estimate';
+import { showDrafts } from '../data/projects';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const ways = [
+  { id: 'whatsapp', icon: 'whatsapp', label: 'WhatsApp', value: site.phoneDisplay, copy: site.phoneDisplay, href: site.whatsapp, away: true },
+  { id: 'phone', icon: 'phone', label: 'Call', value: site.phoneDisplay, copy: site.phoneDisplay, href: `tel:${site.phone}`, away: false },
+  { id: 'mail', icon: 'mail', label: 'Email', value: site.email, copy: site.email, href: `mailto:${site.email}`, away: false },
+  { id: 'studio', icon: 'pin', label: 'Our studio', value: site.address, copy: `${site.name}, ${site.address}`, href: site.map, away: true },
+] as const;
+const estimator = ratesConfirmed || showDrafts;
+---
+<Base page={{ type: 'ContactPage', crumb: 'Contact' }} image="/og-contact.jpg" imageAlt="Book a free consultation with Kurja Interior Space" title="Free Interior Design Consultation in Bangalore | Kurja" description="Tell Kurja Interior Space about your home or office in Bangalore, or anywhere in India, and a designer will call you. The first consultation is free." hasForm>
+  <section class="note-head wrap"><h1 class="display" data-enter>Write us a <em>little note</em>.</h1><p class="text" data-enter>It takes less than a minute. A designer then calls you, wherever in India you are. The first consultation is free.</p></section>
+  <section class="note-section wrap">
+    <div class="note-panel" id="booking" data-booking-inline data-enter>
+      <div class="note-sun" aria-hidden="true" data-note-sun></div>
+      <EnquiryForm letter />
+      <canvas class="note-canvas" aria-hidden="true" data-note-canvas></canvas>
+    </div>
+  </section>
+  {estimator && <Estimator />}
+  <section class="reach wrap">
+    <h2 class="display size-2" data-reveal>Prefer to talk? Keep our <em>card</em>.</h2>
+    <div class="reach-grid">
+      <VisitingCard />
+      <div class="ways">
+        {ways.map(({ id, icon, label, value, copy, href, away }) => (
+          <div class="way">
+            <a class={`way-link is-${id}`} href={href} target={away ? '_blank' : undefined} rel={away ? 'noopener noreferrer' : undefined}><span class="way-icon"><Icon name={icon} size={24} /></span><span>{label}<small>{value}</small></span></a>
+            <button class="copy-btn" type="button" aria-label={`Copy ${label.toLowerCase()}`} data-copy={copy}><span class="copy-idle"><Icon name="copy" /></span><span class="copy-done"><Icon name="tick" /></span><span class="copy-said" aria-live="polite"></span></button>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+<script src="../scripts/copy.ts"></script>

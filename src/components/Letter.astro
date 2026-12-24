@@ -1,0 +1,23 @@
+---
+/** The note on the contact page. Its blanks fill in as people answer, and tapping one changes that answer. */
+import { getImage } from 'astro:assets';
+import crane from '../assets/brand/crane-mark.webp';
+const mark = await getImage({ src: crane, width: 96, format: 'webp' });
+---
+<div class="note-stage">
+  <div class="envelope" data-envelope aria-hidden="true">
+    <svg class="envelope-front" viewBox="0 0 330 206" preserveAspectRatio="none" fill="none"><path class="envelope-paper" d="M6 0 165 116 324 0a6 6 0 0 1 6 6v194a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6z" /><path class="envelope-fold" d="M3 203 140 98M327 203 190 98M4 2 165 116 326 2" /></svg>
+    <span class="envelope-flap" data-flap></span>
+    <span class="envelope-seal" data-seal><img src={mark.src} width={mark.attributes.width} height={mark.attributes.height} alt="" /></span>
+  </div>
+  <div class="note" data-note>
+    <span class="note-stamp" aria-hidden="true"><img src={mark.src} width={mark.attributes.width} height={mark.attributes.height} alt="" /></span>
+    <p class="note-greeting">Namaste Kurja,</p>
+    <p class="note-line">I would love your help with <button class="note-blank" type="button" aria-label="my space, change this" data-blank="kind"><span>my space</span></button><span class="note-dot">.</span></p>
+    <p class="note-line"><span data-note-lead>It is</span> <button class="note-blank" type="button" aria-label="this big, change this" data-blank="detail"><span>this big</span></button><span class="note-dot">.</span></p>
+    <p class="note-line">Right now, <button class="note-blank" type="button" aria-label="here is where things stand, change this" data-blank="stage"><span>here is where things stand</span></button><span class="note-dot">.</span></p>
+    <p class="note-line">Please <button class="note-blank" type="button" aria-label="call me any time, change this" data-blank="slot"><span>call me any time</span></button> on <button class="note-blank" type="button" aria-label="my number, change this" data-blank="phone"><span>my number</span></button><span class="note-dot">.</span></p>
+    <p class="note-line note-sign">With thanks,<br class="note-break" /> <button class="note-blank" type="button" aria-label="my name, change this" data-blank="name"><span>my name</span></button><span data-note-area></span></p>
+  </div>
+</div>
+<script src="../scripts/letter.ts"></script>

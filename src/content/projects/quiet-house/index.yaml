@@ -1,0 +1,39 @@
+name: "The Quiet House"
+type: home
+order: 4
+headline: "A home with room to be still"
+summary: "A meditation room with floor cushions, a stepped pooja room, and a garden terrace with a Buddha among the plants."
+# PLACEHOLDERS. Replace with the real details, then set confirmed to true.
+# Until then they show only on your own computer, never on the live site.
+facts:
+  confirmed: false
+  area: 4200
+  location: "Sarjapur Road, Bengaluru"
+  kind: "Duplex villa"
+  year: 2024
+rooms: "Living, bedroom, pooja, meditation, terrace"
+look: "Warm cream, painted walls and plants"
+# The first photo is the cover.
+photos:
+  - src: ./meditation-room.webp
+    caption: "Meditation room"
+  - src: ./garden-terrace.webp
+    caption: "Garden terrace"
+  - src: ./living-room.webp
+    caption: "Living room"
+  - src: ./lounge.webp
+    caption: "Lounge"
+  - src: ./pooja-room.webp
+    caption: "Pooja room"
+  - src: ./bedroom.webp
+    caption: "Bedroom"
+  - src: ./terrace.webp
+    caption: "Terrace"
+# Photos shown beside the cover on the portfolio page.
+highlights: ["pooja-room.webp"]
+# Four small samples cut from the photos: centre (x, y) and width, in % of the photo.
+samples:
+  - { photo: "meditation-room.webp", x: 45, y: 35, width: 15.7, name: "Painted branches" }
+  - { photo: "pooja-room.webp", x: 18, y: 35, width: 12.0, name: "Carved lattice" }
+  - { photo: "living-room.webp", x: 62, y: 42, width: 11.1, name: "Floral wall" }
+  - { photo: "garden-terrace.webp", x: 14, y: 45, width: 12.0, name: "Hanging greens" }
